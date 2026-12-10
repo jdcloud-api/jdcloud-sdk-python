@@ -50,6 +50,7 @@ class DescribeMaintenanceEventsParameters(object):
         self.eventType = eventType
         self.order = None
         self.sort = None
+        self.clientToken = None
         self.filters = None
 
     def setPageNumber(self, pageNumber):
@@ -82,6 +83,15 @@ class DescribeMaintenanceEventsParameters(object):
 
         """
         self.sort = sort
+
+    def setClientToken(self, clientToken):
+        """
+        :param clientToken: (Optional) 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+        """
+        self.clientToken = clientToken
 
     def setFilters(self, filters):
         """

@@ -43,6 +43,7 @@ class CreateCustomEventsOnResourceParameters(object):
         self.regionId = regionId
         self.clientToken = None
         self.targetState = None
+        self.mode = None
         self.resourceId = resourceId
         self.description = None
         self.reproductionCommand = None
@@ -67,6 +68,15 @@ stopped：不自动开机，包括失败后的兜底开机，并跳过原有runn
 
         """
         self.targetState = targetState
+
+    def setMode(self, mode):
+        """
+        :param mode: (Optional) 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+        """
+        self.mode = mode
 
     def setDescription(self, description):
         """

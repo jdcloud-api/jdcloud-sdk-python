@@ -22,7 +22,7 @@ class Operation(object):
     def __init__(self, operationId=None, operationType=None, status=None, target=None, progress=None, currentStageId=None, startedTime=None, updatedTime=None, finishedTime=None, error=None, capabilities=None):
         """
         :param operationId: (Optional) 操作 ID
-        :param operationType: (Optional) 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+        :param operationType: (Optional) 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
         :param status: (Optional) 操作状态，例如 pending、running、completed、failed、cancelled
         :param target: (Optional) 
         :param progress: (Optional) 

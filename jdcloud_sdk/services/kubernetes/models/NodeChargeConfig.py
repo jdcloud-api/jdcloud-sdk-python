@@ -19,15 +19,21 @@
 
 class NodeChargeConfig(object):
 
-    def __init__(self, chargeMode=None, chargeUnit=None, chargeDuration=None, autoRenew=None):
+    def __init__(self, chargeMode=None, chargeUnit=None, chargeDuration=None, autoRenew=None, isCommitment=None, chargeStatus=None, chargeExpiredTime=None):
         """
         :param chargeMode: (Optional) 计费类型：按配置(postpaid_by_duration)/包年包月(prepaid_by_duration)
         :param chargeUnit: (Optional) 包年包月付费单位，取值为 month、year
         :param chargeDuration: (Optional) 包年包月付费时长
         :param autoRenew: (Optional) 是否自动续费
+        :param isCommitment: (Optional) chargeMode=prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+        :param chargeStatus: (Optional) 
+        :param chargeExpiredTime: (Optional) 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
         """
 
         self.chargeMode = chargeMode
         self.chargeUnit = chargeUnit
         self.chargeDuration = chargeDuration
         self.autoRenew = autoRenew
+        self.isCommitment = isCommitment
+        self.chargeStatus = chargeStatus
+        self.chargeExpiredTime = chargeExpiredTime

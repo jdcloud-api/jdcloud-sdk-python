@@ -19,15 +19,17 @@
 
 class ChargeConfigSpec(object):
 
-    def __init__(self, chargeMode=None, chargeUnit=None, chargeDuration=None, autoRenew=None):
+    def __init__(self, chargeMode=None, chargeUnit=None, chargeDuration=None, autoRenew=None, isCommitment=None):
         """
         :param chargeMode: (Optional) 计费类型：按配置（postpaid_by_duration）/包年包月（prepaid_by_duration）
         :param chargeUnit: (Optional) 包年包月付费单位。仅chargeMode=prepaid_by_duration时此参数有效。取值为：month、year，默认为month
         :param chargeDuration: (Optional) 包年包月付费时长。chargeMode=prepaid_by_duration时此参数有效。当chargeUnit为month时取值为：1~9，当chargeUnit为year时取值为：1、2、3、4、5
         :param autoRenew: (Optional) 自动续费。true为开通自动续费，false为不开通自动续费，默认为false，仅对包年包月资源有效
+        :param isCommitment: (Optional) chargeMode=prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
         """
 
         self.chargeMode = chargeMode
         self.chargeUnit = chargeUnit
         self.chargeDuration = chargeDuration
         self.autoRenew = autoRenew
+        self.isCommitment = isCommitment

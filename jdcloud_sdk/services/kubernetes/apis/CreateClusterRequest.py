@@ -131,7 +131,7 @@ class CreateClusterParameters(object):
 
     def setHpcNodeGroup(self, hpcNodeGroup):
         """
-        :param hpcNodeGroup: (Optional) 异构节点组，仅授信网卡模式支持创建(isCreditNic=true)
+        :param hpcNodeGroup: (Optional) 异构节点组，仅授信网卡模式支持创建(isCreditNic=true),不支持同时创建hpcNodeGroup和nodeGroup
         """
         self.hpcNodeGroup = hpcNodeGroup
 

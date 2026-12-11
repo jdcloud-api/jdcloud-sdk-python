@@ -53,7 +53,7 @@ class ImportInstancesToHpcNodeGroupParameters(object):
 
     def setKeyNames(self, keyNames):
         """
-        :param keyNames: (Optional) SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+        :param keyNames: (Optional) SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
         """
         self.keyNames = keyNames
 

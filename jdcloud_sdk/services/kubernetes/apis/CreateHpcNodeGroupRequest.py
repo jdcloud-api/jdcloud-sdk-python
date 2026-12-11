@@ -55,6 +55,7 @@ class CreateHpcNodeGroupParameters(object):
         self.hpcClusterId = None
         self.resourceGroupId = None
         self.tags = None
+        self.nodeGroupNetwork = None
 
     def setDescription(self, description):
         """
@@ -97,4 +98,10 @@ class CreateHpcNodeGroupParameters(object):
         :param tags: (Optional) 异构节点组关联的资源标签
         """
         self.tags = tags
+
+    def setNodeGroupNetwork(self, nodeGroupNetwork):
+        """
+        :param nodeGroupNetwork: (Optional) 异构节点组的网络配置
+        """
+        self.nodeGroupNetwork = nodeGroupNetwork
 

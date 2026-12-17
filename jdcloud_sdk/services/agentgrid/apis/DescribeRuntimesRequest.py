@@ -26,6 +26,7 @@ class DescribeRuntimesRequest(JDCloudRequest):
 ## 接口说明
 - 支持分页、条件过滤、标签过滤与资源组过滤。
 - 返回结果包含 Runtime 的用户标签、资源组 ID 和当前版本资源配置。
+- 挂载 CFS 子目录时，`versionView.fileSystem.cfsAccessPoints[].path` 返回卷内目录。挂载卷根时省略该字段。
 - Runtime 状态包括：`pending`、`creating`、`running`、`updating`、`failed`、`deleted`。
 - 返回结果中的 `state` 表示 Runtime 当前整体状态；`versionView.state` 表示本次返回版本的状态。
 

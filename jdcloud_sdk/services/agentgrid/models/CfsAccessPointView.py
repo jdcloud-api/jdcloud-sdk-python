@@ -19,13 +19,15 @@
 
 class CfsAccessPointView(object):
 
-    def __init__(self, fileSystemId=None, mountPath=None, readOnly=None):
+    def __init__(self, fileSystemId=None, path=None, mountPath=None, readOnly=None):
         """
         :param fileSystemId: (Optional) CFS 文件系统 ID
+        :param path: (Optional) 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
         :param mountPath: (Optional) 挂载在 Runtime 内的路径
         :param readOnly: (Optional) 文件系统是否只读
         """
 
         self.fileSystemId = fileSystemId
+        self.path = path
         self.mountPath = mountPath
         self.readOnly = readOnly

@@ -19,11 +19,13 @@
 
 class NetworkConfiguration(object):
 
-    def __init__(self, enablePublicNetwork, enableSandbox=None):
+    def __init__(self, enablePublicNetwork, enableSandbox=None, egressCidrs=None):
         """
         :param enablePublicNetwork:  是否具备访问公网的能力
         :param enableSandbox: (Optional) 是否具备在沙盒环境执行能力
+        :param egressCidrs: (Optional) 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
         """
 
         self.enablePublicNetwork = enablePublicNetwork
         self.enableSandbox = enableSandbox
+        self.egressCidrs = egressCidrs

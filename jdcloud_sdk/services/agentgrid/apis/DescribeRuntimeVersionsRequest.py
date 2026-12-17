@@ -26,6 +26,7 @@ class DescribeRuntimeVersionsRequest(JDCloudRequest):
 ## 接口说明
 - 每个版本的 `state` 可选值为：`pending`、`creating`、`running`、`failed`、`deleted`。
 - 每个版本分别返回其资源配置；未记录规格时不返回 `resource`。
+- 每项版本视图的 `fileSystem.cfsAccessPoints[].path` 返回该版本挂载的 CFS 子目录。挂载卷根的访问点省略该字段。
 - 建议在创建 Runtime 或更新 Runtime 后，通过本接口确认版本是否已进入 `running`。
 
     """

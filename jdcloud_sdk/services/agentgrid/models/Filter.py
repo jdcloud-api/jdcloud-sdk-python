@@ -22,7 +22,7 @@ class Filter(object):
     def __init__(self, name, operator=None, values=None):
         """
         :param name:  过滤键
-        :param operator: (Optional) 过滤操作符，支持eq
+        :param operator: (Optional) 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
         :param values: (Optional) 过滤值
         """
 

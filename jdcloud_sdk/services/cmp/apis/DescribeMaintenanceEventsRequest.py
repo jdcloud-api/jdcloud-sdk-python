@@ -98,7 +98,8 @@ class DescribeMaintenanceEventsParameters(object):
         :param filters: (Optional) <b>filters 中支持使用以下关键字进行过滤</b>
 `eventId`: 运维事件ID，精确匹配，支持多个。
 `resourceId`: 资源ID，精确匹配，支持多个。
-`eventStatus`: 运维事件状态，精确匹配，支持多个。
+`eventStatus`: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+`resourceType`: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
         """
         self.filters = filters

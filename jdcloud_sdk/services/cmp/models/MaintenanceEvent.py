@@ -24,14 +24,14 @@ class MaintenanceEvent(object):
         :param eventId: (Optional) 运维事件ID
         :param eventState: (Optional) 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
         :param executionSucceeded: (Optional) Custom云主机恢复事件的底层资源执行结果：true表示成功，false表示失败，null表示尚无最终结果或历史事件未采集。
 eventState表示事件处理阶段，Executed不应单独用于判断底层资源是否恢复成功。

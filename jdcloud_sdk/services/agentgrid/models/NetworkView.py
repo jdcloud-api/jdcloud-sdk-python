@@ -19,11 +19,13 @@
 
 class NetworkView(object):
 
-    def __init__(self, enablePublicNetwork=None, enableSandbox=None):
+    def __init__(self, enablePublicNetwork=None, enableSandbox=None, egressCidrs=None):
         """
         :param enablePublicNetwork: (Optional) 是否具备访问公网的能力
         :param enableSandbox: (Optional) 是否具备在沙盒环境执行能力
+        :param egressCidrs: (Optional) 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
         """
 
         self.enablePublicNetwork = enablePublicNetwork
         self.enableSandbox = enableSandbox
+        self.egressCidrs = egressCidrs

@@ -129,7 +129,9 @@ class UpdateRuntimeParameters(object):
 
     def setFileSystemConfiguration(self, fileSystemConfiguration):
         """
-        :param fileSystemConfiguration: (Optional) Runtime 文件系统配置。不传该参数时，保留当前生效版本中的文件系统配置；传入该参数时，将用本次配置替换新版本中的文件系统配置，最多支持配置 5 个文件系统。
+        :param fileSystemConfiguration: (Optional) 省略 fileSystemConfiguration 时，新版本继承当前生效版本的文件系统配置，包括 CFS 子目录。
+传入时整体替换文件系统配置，OSS 和 CFS 访问点合计最多 5 个。对本次传入的每个 CFS 访问点，path 指定已有的卷内目录，省略、传空字符串或传 / 时挂载卷根。
+
         """
         self.fileSystemConfiguration = fileSystemConfiguration
 

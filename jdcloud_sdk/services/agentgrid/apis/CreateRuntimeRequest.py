@@ -123,7 +123,7 @@ class CreateRuntimeParameters(object):
 
     def setFileSystemConfiguration(self, fileSystemConfiguration):
         """
-        :param fileSystemConfiguration: (Optional) Runtime 文件系统配置，最多支持配置 5 个文件系统。
+        :param fileSystemConfiguration: (Optional) Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
         """
         self.fileSystemConfiguration = fileSystemConfiguration
 

@@ -52,6 +52,7 @@ class ResetNodeParameters(object):
         self.imageId = None
         self.autoStop = None
         self.recover = None
+        self.keyNames = None
         self.password = None
         self.description = None
         self.reproductionCommand = None
@@ -74,6 +75,12 @@ class ResetNodeParameters(object):
         :param recover: (Optional) 是否先迁移恢复再重建系统并启动（可选），默认 false；为 true 时授权停机并忽略 autoStop，实例 ID 保持不变，不支持 HPC 节点
         """
         self.recover = recover
+
+    def setKeyNames(self, keyNames):
+        """
+        :param keyNames: (Optional) SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+        """
+        self.keyNames = keyNames
 
     def setPassword(self, password):
         """

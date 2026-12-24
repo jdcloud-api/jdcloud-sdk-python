@@ -22,6 +22,8 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 class AuthorizeEventRequest(JDCloudRequest):
     """
     授权计划迁移系统中的运维事件。授权前会校验事件与当前账号的归属关系，资源ID由后端根据事件获取，仅支持计划迁移系统内的事件。
+targetState、mode、discardLocalDataDisk、discardLocalSystemDisk 仅对VM云主机事件生效，非VM事件显式传入时会被下游拒绝。
+最终实际动作为Recover（备机恢复）时，要求账号已开通灰度；Repair和Reboot不校验该灰度。
 
     """
 
@@ -33,7 +35,7 @@ class AuthorizeEventRequest(JDCloudRequest):
 
 class AuthorizeEventParameters(object):
 
-    def __init__(self,regionId, eventId):
+    def __init__(self,regionId, eventId, ):
         """
         :param regionId: 地域ID。
         :param eventId: 运维事件ID
@@ -41,4 +43,43 @@ class AuthorizeEventParameters(object):
 
         self.regionId = regionId
         self.eventId = eventId
+        self.targetState = None
+        self.mode = None
+        self.discardLocalDataDisk = None
+        self.discardLocalSystemDisk = None
+
+    def setTargetState(self, targetState):
+        """
+        :param targetState: (Optional) 可选的恢复后开机策略，仅支持VM云主机，忽略首尾空白并统一为小写。
+running：按开机意图执行，开机条件、调用、轮询及失败处理沿用原流程。
+stopped：不自动开机，包括失败后的兜底开机，且不会主动关闭已运行的实例。
+不传时沿用原恢复后开机行为。
+
+        """
+        self.targetState = targetState
+
+    def setMode(self, mode):
+        """
+        :param mode: (Optional) 可选的处置动作，传入值忽略大小写，服务端统一为Repair、Recover、Reboot。
+Repair：本地维修；Recover：备机恢复；Reboot：重启。
+不传时沿用事件原策略动作，原策略动作为空时按Recover执行。
+
+        """
+        self.mode = mode
+
+    def setDiscardLocalDataDisk(self, discardLocalDataDisk):
+        """
+        :param discardLocalDataDisk: (Optional) 仅在显式传true时为本次恢复新增丢弃本地数据盘授权；缺省或false不新增授权，也不覆盖事件原有授权。
+仅在Recover执行时使用；与discardLocalSystemDisk相互独立，不能互相替代。
+
+        """
+        self.discardLocalDataDisk = discardLocalDataDisk
+
+    def setDiscardLocalSystemDisk(self, discardLocalSystemDisk):
+        """
+        :param discardLocalSystemDisk: (Optional) 仅在显式传true时为本次恢复新增丢弃本地系统盘授权；缺省或false不新增授权。
+仅在Recover执行时使用；与discardLocalDataDisk相互独立，不能互相替代。
+
+        """
+        self.discardLocalSystemDisk = discardLocalSystemDisk
 

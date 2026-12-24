@@ -31,7 +31,7 @@ class HpcMaintenanceEventsByResource(object):
         :param suggestDecision: (Optional) 当前资源的处置建议及决策依据；无可用建议时为null或不返回。
         :param anchorEventId: (Optional) 用户授权时使用的Inquiring锚点事件ID，可与suggestDecision.eventId不同。
         :param nodeState: (Optional) 资源节点聚合后的事件状态，状态值与运维事件状态一致。
-常用状态包括Inquiring（等待用户授权）、SreConfirm（等待管理员审核）、Scheduled（等待执行）和Executing（执行中）。
+常用状态包括Inquiring（等待用户授权）、SreConfirm（等待管理员审核）、Scheduled（等待执行）、Avoided（已规避）、Executing（执行中）和Executed（执行完成）。
 
         :param authorizationState: (Optional) 资源授权状态：Authorized表示已授权，PendingAuthorization表示等待用户授权，NoAuthorization表示当前无用户授权。
 

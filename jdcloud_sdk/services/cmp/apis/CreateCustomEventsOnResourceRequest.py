@@ -49,6 +49,7 @@ class CreateCustomEventsOnResourceParameters(object):
         self.reproductionCommand = None
         self.commandOutput = None
         self.discardLocalDataDisk = None
+        self.discardLocalSystemDisk = None
 
     def setClientToken(self, clientToken):
         """
@@ -103,11 +104,15 @@ stopped：不自动开机，包括失败后的兜底开机，并跳过原有runn
 
     def setDiscardLocalDataDisk(self, discardLocalDataDisk):
         """
-        :param discardLocalDataDisk: (Optional) 是否允许本次迁移丢弃本地数据盘，缺省或false保持原迁移行为，仅显式true时允许弃盘。
-true仅支持云系统盘VM实例，保留系统盘和云数据盘，不支持本地系统盘。
-不要求实例实际存在本地数据盘，纯云盘或无数据盘实例满足上述条件时也可传true。
-异构计算实例传入该参数时会忽略且不向下游透传。
+        :param discardLocalDataDisk: (Optional) 是否允许Recover（备机恢复）丢弃本地数据盘，缺省或false表示不新增弃盘授权，仅显式true时授权丢弃本地数据盘；仅对VM云主机生效。
 
         """
         self.discardLocalDataDisk = discardLocalDataDisk
+
+    def setDiscardLocalSystemDisk(self, discardLocalSystemDisk):
+        """
+        :param discardLocalSystemDisk: (Optional) 是否允许Recover（备机恢复）丢弃本地系统盘，缺省或false表示不新增弃盘授权，仅显式true时授权丢弃本地系统盘；仅对VM云主机生效。
+
+        """
+        self.discardLocalSystemDisk = discardLocalSystemDisk
 

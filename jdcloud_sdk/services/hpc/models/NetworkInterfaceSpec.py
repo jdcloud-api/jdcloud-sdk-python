@@ -19,13 +19,15 @@
 
 class NetworkInterfaceSpec(object):
 
-    def __init__(self, subnetId, primaryIpAddress=None, secondaryIpMaskLen=None):
+    def __init__(self, subnetId, primaryIpAddress=None, secondaryIpMaskLen=None, secondaryIpMaskCount=None):
         """
         :param subnetId:  子网ID
         :param primaryIpAddress: (Optional) 网卡主IP，如果不指定，会自动从子网中分配
-        :param secondaryIpMaskLen: (Optional) 指定分配的网段掩码长度, 支持24-28位掩码长度，不能与secondaryIpCount同时指定，不支持抢占重分配。该参数依赖子网的预分配网段。
+        :param secondaryIpMaskLen: (Optional) 指定分配的网段掩码长度, 支持24-28位掩码长度，不支持抢占重分配。该参数依赖子网的预分配网段。
+        :param secondaryIpMaskCount: (Optional) 指定掩码创建的个数，必须与secondaryIpMaskLen同时存在，取值范围[1,10]。当secondaryIpMaskLen存在时，默认值为1。
         """
 
         self.subnetId = subnetId
         self.primaryIpAddress = primaryIpAddress
         self.secondaryIpMaskLen = secondaryIpMaskLen
+        self.secondaryIpMaskCount = secondaryIpMaskCount

@@ -19,7 +19,7 @@
 
 class NbDatasetDetail(object):
 
-    def __init__(self, source=None, storageName=None, storageType=None, datasetId=None, datasetVersion=None, datasetUrl=None, mountPath=None, readonly=None, mountTargetId=None, host=None):
+    def __init__(self, source=None, storageName=None, storageType=None, datasetId=None, datasetVersion=None, datasetUrl=None, mountPath=None, readonly=None, mountTargetId=None, filesetId=None, host=None):
         """
         :param source: (Optional) 数据集来源，指定数据集是公共的还是个人的。
 
@@ -64,6 +64,8 @@ class NbDatasetDetail(object):
 - 当JPFS文件系统有多个挂载点时，可通过此字段指定具体的挂载点
 - 用于支持同一JPFS文件系统的多挂载点
 
+        :param filesetId: (Optional) JPFS文件集(fileset)ID，仅`storageType=jpfs`时有值。
+
         :param host: (Optional) 挂载点IP，仅对`storageType=cfs`生效。
 
 ## 使用场景
@@ -83,4 +85,5 @@ class NbDatasetDetail(object):
         self.mountPath = mountPath
         self.readonly = readonly
         self.mountTargetId = mountTargetId
+        self.filesetId = filesetId
         self.host = host

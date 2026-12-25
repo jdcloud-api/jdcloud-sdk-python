@@ -24,6 +24,8 @@ class DescribeInferenceScaleRequest(JDCloudRequest):
     获取指定推理服务的当前自动扩缩容规则配置。
 查询时 mode 缺省按 basic 补全返回；advanced 规则的 scaleUpOperator / scaleDownOperator
 缺省分别按 OR / AND 补全返回（不改写库中原值）
+result.resourceReservation 返回当前潮汐资源预留配置；历史未配置时返回 enabled=false、expirationHours=24，不改写历史数据。
+扩缩容关闭时 resourceReservation.enabled 返回 false。
 
     """
 

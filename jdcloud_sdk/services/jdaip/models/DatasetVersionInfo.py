@@ -19,7 +19,7 @@
 
 class DatasetVersionInfo(object):
 
-    def __init__(self, datasetId=None, datasetName=None, datasetType=None, taskType=None, description=None, version=None, versionDesc=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageUri=None, storageId=None, cfsVpcId=None, datasetIntroduction=None, sourceType=None, experimentId=None, labels=None, labelList=None, workspaceId=None, pin=None, createUser=None, createTime=None, updateTime=None, updateUser=None, state=None, podName=None, reason=None, checkResult=None, dataInfo=None, markStatus=None, markFile=None, markTags=None, dataExploration=None, ownerUser=None, ownerUserPin=None, permission=None):
+    def __init__(self, datasetId=None, datasetName=None, datasetType=None, taskType=None, description=None, version=None, versionDesc=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageUri=None, storageId=None, cfsVpcId=None, datasetIntroduction=None, sourceType=None, experimentId=None, labels=None, labelList=None, workspaceId=None, pin=None, createUser=None, createTime=None, updateTime=None, updateUser=None, state=None, podName=None, reason=None, checkResult=None, dataInfo=None, markStatus=None, markFile=None, markTags=None, dataExploration=None, ownerUser=None, ownerUserPin=None, permission=None, filesetId=None):
         """
         :param datasetId: (Optional) 数据集 iD
         :param datasetName: (Optional) 数据集名称
@@ -77,6 +77,7 @@ class DatasetVersionInfo(object):
         :param ownerUser: (Optional) 归属用户名称。
         :param ownerUserPin: (Optional) 归属用户pin。
         :param permission: (Optional) 工作空间中的资源归属权限。
+        :param filesetId: (Optional) （JPFS）File-Set文件集ID。
         """
 
         self.datasetId = datasetId
@@ -116,3 +117,4 @@ class DatasetVersionInfo(object):
         self.ownerUser = ownerUser
         self.ownerUserPin = ownerUserPin
         self.permission = permission
+        self.filesetId = filesetId

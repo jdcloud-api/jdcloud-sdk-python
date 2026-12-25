@@ -19,7 +19,7 @@
 
 class UpdateSimulationSpec(object):
 
-    def __init__(self, taskPriority=None, imageSpec=None, workloadSpec=None, storages=None, datasets=None, lbSpec=None, nodeAffinities=None):
+    def __init__(self, taskPriority=None, imageSpec=None, workloadSpec=None, storages=None, datasets=None, lbSpec=None, nodeAffinities=None, product=None):
         """
         :param taskPriority: (Optional) 任务优先级，取值范围1~9,传null表示不修改此字段。
 
@@ -38,6 +38,14 @@ class UpdateSimulationSpec(object):
         :param nodeAffinities: (Optional) 创建资源时的节点亲和性配置，支持配置多个，每个元素之间是或者的关系。
 传null表示不修改此字段。
 
+        :param product: (Optional) 关联产品，可选。用于绑定或换绑产品。
+
+## 说明
+- 需在仿真资源停止状态下修改
+- 传 null 表示不修改产品归属
+- 只认 productId，productName/bgbu 以产品门户返回值为准
+- 不支持传空值解绑
+
         """
 
         self.taskPriority = taskPriority
@@ -47,3 +55,4 @@ class UpdateSimulationSpec(object):
         self.datasets = datasets
         self.lbSpec = lbSpec
         self.nodeAffinities = nodeAffinities
+        self.product = product

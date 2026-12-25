@@ -19,7 +19,7 @@
 
 class NotebookPod(object):
 
-    def __init__(self, namespace=None, podName=None, podIp=None, phase=None, containerCount=None, readyContainerCount=None, restartCount=None, reason=None, message=None, readyTime=None):
+    def __init__(self, namespace=None, podName=None, podIp=None, phase=None, containerCount=None, readyContainerCount=None, restartCount=None, reason=None, message=None, nodeIp=None, createTime=None, readyTime=None):
         """
         :param namespace: (Optional) Kubernetes命名空间，Pod所在的命名空间。
 
@@ -76,6 +76,17 @@ class NotebookPod(object):
 ## 使用说明
 - 用于排查Pod状态异常的原因
 
+        :param nodeIp: (Optional) 节点IP，Pod所在宿主机的IP地址。
+
+## 使用说明
+- 私有池、安全池返回实际节点IP
+- 用于定位Pod所在的物理节点
+
+        :param createTime: (Optional) 创建时间，Pod的创建时间。
+
+## 格式示例
+- 2023-06-01 12:22:56
+
         :param readyTime: (Optional) 就绪时间，Pod进入Ready状态的时间。
 
 ## 格式示例
@@ -92,4 +103,6 @@ class NotebookPod(object):
         self.restartCount = restartCount
         self.reason = reason
         self.message = message
+        self.nodeIp = nodeIp
+        self.createTime = createTime
         self.readyTime = readyTime

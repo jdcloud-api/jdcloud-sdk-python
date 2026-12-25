@@ -19,7 +19,7 @@
 
 class NotebookInfo(object):
 
-    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, description=None, appType=None, taskId=None, state=None, resourceState=None, workspaceId=None, token=None, uri=None, vscodeUri=None, customServiceUrls=None, reason=None, runningTime=None, imageId=None, imageSource=None, imageName=None, imageUrl=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, workload=None, rdma=None, lb=None, internetEgress=None, ownerUser=None, ownerUserPin=None, permission=None, shutdownPolicy=None, resourceGroupId=None, resourceGroupName=None, userTags=None, nodeAffinities=None, taskPriority=None):
+    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, description=None, appType=None, taskId=None, state=None, resourceState=None, workspaceId=None, token=None, uri=None, vscodeUri=None, customServiceUrls=None, reason=None, runningTime=None, imageId=None, imageSource=None, imageName=None, imageUrl=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, workload=None, rdma=None, lb=None, internetEgress=None, ownerUser=None, ownerUserPin=None, permission=None, shutdownPolicy=None, resourceGroupId=None, resourceGroupName=None, userTags=None, nodeAffinities=None, taskPriority=None, product=None):
         """
         :param pin: (Optional) 主账号，资源所属的主账号标识。
         :param createUser: (Optional) 创建人用户名，创建Notebook的用户名称。
@@ -160,6 +160,7 @@ class NotebookInfo(object):
 
         :param taskPriority: (Optional) 任务调度优先级，数值越大，优先级越高。
 
+        :param product: (Optional) Notebook实例关联的产品，未绑定时为空。
         """
 
         self.pin = pin
@@ -200,3 +201,4 @@ class NotebookInfo(object):
         self.userTags = userTags
         self.nodeAffinities = nodeAffinities
         self.taskPriority = taskPriority
+        self.product = product

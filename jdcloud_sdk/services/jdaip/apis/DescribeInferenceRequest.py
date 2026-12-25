@@ -21,7 +21,9 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 
 class DescribeInferenceRequest(JDCloudRequest):
     """
-    获取推理服务详情
+    获取推理服务详情。
+runtime.idleResourceEnabled、runtime.tidalResourceEnabled 返回当前版本的资源使用开关，关闭时也返回 false。
+
     """
 
     def __init__(self, parameters, header=None, version="v1"):

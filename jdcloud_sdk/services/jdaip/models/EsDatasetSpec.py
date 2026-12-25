@@ -19,19 +19,22 @@
 
 class EsDatasetSpec(object):
 
-    def __init__(self, source, storageType, datasetId, datasetVersion, datasetUrl, mountPath, datasetName=None, mountTargetId=None, host=None, readonly=None):
+    def __init__(self, source, storageType, datasetId, datasetVersion, datasetUrl, mountPath, datasetName=None, mountTargetId=None, filesetId=None, host=None, readonly=None):
         """
         :param source:  来源，支持(public,self)。
         :param storageType:  存储类型，支持三种类型cfs、oss、jpfs。
+
         :param datasetId:  数据集ID。
         :param datasetName: (Optional) 数据集名称。
         :param datasetVersion:  数据集版本。
-        :param datasetUrl:  数据集地址。
+        :param datasetUrl:  **已废弃：** 数据集地址。仅`storageType=hostpath`时需传，其余类型由数据集版本接口返回覆盖，传入值被忽略。
 `cfs` 类型参数示例(10.0.23.45:/dir-path或/dir-path)。
 `oss` 类型参数示例(oss://bucket.s3.cn-north-1.jdcloud-oss.com/object-path)。
 `jpfs` 类型参数示例(fs-xxxxxxxxxx:/dir-path或fs-xxxxx:fsmt-yyyyy:/dir-path或/dir-path)。
 
         :param mountTargetId: (Optional) 挂载点ID。仅当存储类型为`jpfs`时生效，用于指定JPFS的挂载点ID。
+
+        :param filesetId: (Optional) JPFS文件集(fileset)ID。仅当存储类型为`jpfs`时有值，仅响应回显，请求传入无效。
 
         :param host: (Optional) 挂载点IP。仅当存储类型为`cfs`时生效，用于指定CFS的挂载点IP地址。
 
@@ -50,6 +53,7 @@ class EsDatasetSpec(object):
         self.datasetVersion = datasetVersion
         self.datasetUrl = datasetUrl
         self.mountTargetId = mountTargetId
+        self.filesetId = filesetId
         self.host = host
         self.mountPath = mountPath
         self.readonly = readonly

@@ -19,7 +19,7 @@
 
 class RunListInfoForExperiment(object):
 
-    def __init__(self, runId=None, name=None, description=None, finetuningConfig=None, datasets=None, resource=None, storageSpace=None, state=None, runningTimeInSec=None, charge=None, resourceState=None, resourceGroupId=None, resourceGroupName=None, userTags=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None):
+    def __init__(self, runId=None, name=None, description=None, finetuningConfig=None, datasets=None, resource=None, storageSpace=None, state=None, runningTimeInSec=None, charge=None, resourceState=None, resourceGroupId=None, resourceGroupName=None, userTags=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None, product=None):
         """
         :param runId: (Optional) 微调运行ID。
 
@@ -101,6 +101,8 @@ class RunListInfoForExperiment(object):
 
         :param updateTime: (Optional) 更新时间。
 
+        :param product: (Optional) 模型精调运行关联的产品，未绑定时为空。
+
         """
 
         self.runId = runId
@@ -122,3 +124,4 @@ class RunListInfoForExperiment(object):
         self.createTime = createTime
         self.updateUser = updateUser
         self.updateTime = updateTime
+        self.product = product

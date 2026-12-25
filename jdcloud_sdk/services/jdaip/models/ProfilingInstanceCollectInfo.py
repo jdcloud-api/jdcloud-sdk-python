@@ -19,9 +19,19 @@
 
 class ProfilingInstanceCollectInfo(object):
 
-    def __init__(self, instanceName=None, nodeName=None, pids=None, collectStatus=None, collectMsg=None, finishTime=None, downloadTimes=None):
+    def __init__(self, instanceName=None, ip=None, nodeIp=None, nodeName=None, pids=None, collectStatus=None, collectMsg=None, analysisStatus=None, visualizationStatus=None, finishTime=None, downloadTimes=None):
         """
         :param instanceName: (Optional) 实例名称。
+        :param ip: (Optional) 实例 IP 地址（Pod IP）。
+
+**说明：** 集群内部 IP
+
+        :param nodeIp: (Optional) 物理节点 IP 地址。
+
+**说明：**
+- 仅专属队列返回
+- 公共资源池队列返回空值
+
         :param nodeName: (Optional) 所属节点名称。
         :param pids: (Optional) 筛选的PID列表。
 
@@ -37,14 +47,38 @@ class ProfilingInstanceCollectInfo(object):
 - `failed`：采集失败
 
         :param collectMsg: (Optional) 采集信息（失败原因等）。
+        :param analysisStatus: (Optional) 该实例最终有没有分析结果可看，不是分析进度的细分状态。
+
+**可选值：**
+- 空串：采集仍在进行，尚未出结果
+- `running`：分析进行中
+- `success`：分析已完成，摘要在 `collectMsg` 字段里
+- `failed`：无分析结果可看。采集失败，或分析失败/跳过/超时/结果已丢失
+
+        :param visualizationStatus: (Optional) 本实例集群可视化数据包（bundle）的生成状态，原样透传采集端。
+
+**可选值：**
+- 空串：未查到该状态（采集端为旧版本时会这样）
+- `pending`：已排队
+- `running`：生成中
+- `completed`：已产出，可参与集群聚合
+- `failed`：生成失败
+- `skipped`：采集端称未请求生成
+
+**用途：** 当集群聚合结果只覆盖部分实例时，这是唯一能定位**哪个**实例没产出 bundle 的字段。
+
         :param finishTime: (Optional) 实例采集完成时间（success/failed时写入）。
         :param downloadTimes: (Optional) 该实例结果文件下载次数（每次下载该实例结果时加1）。
         """
 
         self.instanceName = instanceName
+        self.ip = ip
+        self.nodeIp = nodeIp
         self.nodeName = nodeName
         self.pids = pids
         self.collectStatus = collectStatus
         self.collectMsg = collectMsg
+        self.analysisStatus = analysisStatus
+        self.visualizationStatus = visualizationStatus
         self.finishTime = finishTime
         self.downloadTimes = downloadTimes

@@ -36,7 +36,12 @@ class CreateInferenceParameters(object):
         """
         :param regionId: 地域ID
         :param workspaceId: 工作空间ID
-        :param inferenceSpec: 创建推理服务的规格
+        :param inferenceSpec: 创建推理服务的规格。
+inferenceSpec.runtime.idleResourceEnabled、inferenceSpec.runtime.tidalResourceEnabled 分别为版本级闲时资源和潮汐资源使用开关，默认均为 false，允许同时开启。
+两个开关仅支持在顶层 runtime 配置，普通推理与多角色推理均统一作用于当前版本；resource 和各角色资源配置不支持这两个字段。
+闲时资源开启后使用 only 策略，仅非公共资源池下发，strict 队列生效；潮汐资源开启后下发工作负载顶层注解 volcano.sh/tidal-enabled=true、volcano.sh/tidal-role=consumer。
+允许通过滚动更新的 rolloutInferenceSpec.runtime 修改两个开关，未传的字段保留当前版本配置，显式 false 表示关闭；重启和扩缩容保留当前配置。
+
         """
 
         self.regionId = regionId

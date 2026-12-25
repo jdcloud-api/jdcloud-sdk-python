@@ -28,7 +28,7 @@ class DownloadProfilingTaskRequest(JDCloudRequest):
 ## 注意事项
 
 - 下载校验的是**实例级**采集状态：仅该实例的 `collectStatus` 为 `success` 时才允许下载，否则返回400
-- 采集任务整体状态为 `completed` 并不代表每个实例都可下载。部分实例采集失败时，任务整体仍可能为 `completed`，但失败实例的 `collectStatus` 为 `failed`，该实例不可下载
+- 采集任务整体状态为 `success` 并不代表每个实例都可下载。部分实例采集失败时，任务整体仍可能为 `success`，但失败实例的 `collectStatus` 为 `failed`，该实例不可下载
 - 采集任务已过期（`status` 为 `expired`）时不允许下载，返回400。采集结果在平台存储上仅保留有限时长，超期后被回收
 - 每个实例的下载次数上限为 **3 次**（`downloadTimes` 达到3后，第4次请求返回400）
 - 结果文件为该实例采集数据的打包压缩文件，接口返回预签名下载URL

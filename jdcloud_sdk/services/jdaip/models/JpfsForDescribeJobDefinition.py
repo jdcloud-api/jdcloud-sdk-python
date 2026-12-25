@@ -19,12 +19,20 @@
 
 class JpfsForDescribeJobDefinition(object):
 
-    def __init__(self, id=None):
+    def __init__(self, id=None, mountTargetId=None, filesetId=None):
         """
         :param id: (Optional) JPFS 文件系统 ID。
 
 **示例：** `fs-11******us`
 
+        :param mountTargetId: (Optional) 已保存的 JPFS 挂载点 ID。
+
+        :param filesetId: (Optional) 已保存的 JPFS 文件集 ID。
+
+非空时文件集作为 PVC 根，对应存储空间的 `sourcePath` 原样回显并用于根内子目录；空路径或 `/` 表示根挂载。
+
         """
 
         self.id = id
+        self.mountTargetId = mountTargetId
+        self.filesetId = filesetId

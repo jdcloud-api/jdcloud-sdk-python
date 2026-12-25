@@ -19,7 +19,7 @@
 
 class NotebookBaseInfo(object):
 
-    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, state=None, workspaceId=None, podIp=None, lb=None, internetEgress=None, ownerUser=None, ownerUserPin=None, permission=None, queue=None, publicQueue=None, queueType=None):
+    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, state=None, workspaceId=None, podIp=None, lb=None, internetEgress=None, ownerUser=None, ownerUserPin=None, permission=None, queue=None, queueType=None):
         """
         :param pin: (Optional) 主账号，资源所属的主账号标识。
 
@@ -72,7 +72,6 @@ class NotebookBaseInfo(object):
 - private: 私有，仅管理员和拥有者可见
 
         :param queue: (Optional) 队列ID，实例运行所在的资源队列（真实队列）。
-        :param publicQueue: (Optional) 公共/专享队列ID，公共/专享资源池场景下的队列标识。
         :param queueType: (Optional) 队列类型，实例运行所在资源队列的类型。
 
 ## 取值
@@ -103,5 +102,4 @@ class NotebookBaseInfo(object):
         self.ownerUserPin = ownerUserPin
         self.permission = permission
         self.queue = queue
-        self.publicQueue = publicQueue
         self.queueType = queueType

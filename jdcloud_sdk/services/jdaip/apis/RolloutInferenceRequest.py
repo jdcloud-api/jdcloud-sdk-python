@@ -22,6 +22,7 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 class RolloutInferenceRequest(JDCloudRequest):
     """
     发起推理服务滚动更新
+
     """
 
     def __init__(self, parameters, header=None, version="v1"):

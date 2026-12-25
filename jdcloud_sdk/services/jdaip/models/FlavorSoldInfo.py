@@ -19,7 +19,7 @@
 
 class FlavorSoldInfo(object):
 
-    def __init__(self, flavorId=None, zone=None, hpcClusterName=None, count=None, quotaPass=None, schedulerPass=None):
+    def __init__(self, flavorId=None, zone=None, hpcClusterName=None, count=None, quotaPass=None, schedulerPass=None, limitedQuotaPass=None):
         """
         :param flavorId: (Optional) 规格ID。
         :param zone: (Optional) 可用区编码。
@@ -27,6 +27,7 @@ class FlavorSoldInfo(object):
         :param count: (Optional) 副本数量。
         :param quotaPass: (Optional) 是否通过队列资源试算。
         :param schedulerPass: (Optional) 是否通过预调度。
+        :param limitedQuotaPass: (Optional) 是否通过资源包规格额度上限校验。队列试算后按「副本数×规格GPU数」与额度剩余卡数比较，严格小于才通过；scale 侧无额度配置（allowed=false）时跳过校验视为通过。
         """
 
         self.flavorId = flavorId
@@ -35,3 +36,4 @@ class FlavorSoldInfo(object):
         self.count = count
         self.quotaPass = quotaPass
         self.schedulerPass = schedulerPass
+        self.limitedQuotaPass = limitedQuotaPass

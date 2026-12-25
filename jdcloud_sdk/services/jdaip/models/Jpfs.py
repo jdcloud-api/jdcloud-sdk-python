@@ -19,7 +19,7 @@
 
 class Jpfs(object):
 
-    def __init__(self, id=None, fileSystemId=None, name=None, pin=None, region=None, fileSystemType=None, productType=None, az=None, edge=None, spec=None, status=None, billingInfo=None, chargeExpiredTime=None, chargeReleaseTime=None, aeStatus=None, rdmaMountTargetId=None, tcpMountTargetId=None, nfsMountTargetId=None, buyId=None, orderNumber=None, vpcId=None, subnetId=None, clusterId=None, msg=None, createTime=None, updateTime=None):
+    def __init__(self, id=None, fileSystemId=None, name=None, pin=None, region=None, fileSystemType=None, productType=None, az=None, edge=None, spec=None, status=None, billingInfo=None, chargeExpiredTime=None, chargeReleaseTime=None, aeStatus=None, rdmaMountTargetId=None, tcpMountTargetId=None, nfsMountTargetId=None, buyId=None, orderNumber=None, vpcId=None, subnetId=None, clusterId=None, msg=None, createTime=None, updateTime=None, resizeInfo=None):
         """
         :param id: (Optional) 平台JPFS ID
         :param fileSystemId: (Optional) 云端JPFS文件系统ID
@@ -47,6 +47,7 @@ class Jpfs(object):
         :param msg: (Optional) 状态或错误信息
         :param createTime: (Optional) 创建时间，Unix秒
         :param updateTime: (Optional) 更新时间，Unix秒
+        :param resizeInfo: (Optional) 当前活动扩容任务；没有活动任务时返回最近一次扩容结果；从未扩容时不返回
         """
 
         self.id = id
@@ -75,3 +76,4 @@ class Jpfs(object):
         self.msg = msg
         self.createTime = createTime
         self.updateTime = updateTime
+        self.resizeInfo = resizeInfo

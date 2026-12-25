@@ -19,7 +19,7 @@
 
 class AggregatedTaskItem(object):
 
-    def __init__(self, taskId=None, taskName=None, taskType=None, workspaceId=None, workspaceName=None, creator=None, priority=None, taskStatus=None, creationTime=None, deletionTime=None, queueDurationSeconds=None, runningDurationSeconds=None):
+    def __init__(self, taskId=None, taskName=None, taskType=None, workspaceId=None, workspaceName=None, creator=None, priority=None, taskStatus=None, queuePosition=None, creationTime=None, deletionTime=None, queueDurationSeconds=None, runningDurationSeconds=None, resourceGuaranteeSupported=None, resourceGuaranteeUnsupportedReason=None, resourceGuaranteeEnabled=None):
         """
         :param taskId: (Optional) 任务ID
         :param taskName: (Optional) 任务名称
@@ -29,10 +29,14 @@ class AggregatedTaskItem(object):
         :param creator: (Optional) 创建人
         :param priority: (Optional) 任务优先级，从 DescribeResources 取，取不到默认 5
         :param taskStatus: (Optional) 任务状态
+        :param queuePosition: (Optional) 排队任务在所属队列中的位置，从 0 开始；仅 taskStatus=TASK_STATUS_QUEUING 时返回
         :param creationTime: (Optional) 创建时间
         :param deletionTime: (Optional) 删除时间
         :param queueDurationSeconds: (Optional) 排队时长(秒)
         :param runningDurationSeconds: (Optional) 运行时长(秒)
+        :param resourceGuaranteeSupported: (Optional) 是否支持资源保障操作；仅排队任务列表会补充该字段
+        :param resourceGuaranteeUnsupportedReason: (Optional) 资源保障不支持原因；支持时为空字符串
+        :param resourceGuaranteeEnabled: (Optional) 是否已开启资源保障；仅排队任务列表会查询当前状态
         """
 
         self.taskId = taskId
@@ -43,7 +47,11 @@ class AggregatedTaskItem(object):
         self.creator = creator
         self.priority = priority
         self.taskStatus = taskStatus
+        self.queuePosition = queuePosition
         self.creationTime = creationTime
         self.deletionTime = deletionTime
         self.queueDurationSeconds = queueDurationSeconds
         self.runningDurationSeconds = runningDurationSeconds
+        self.resourceGuaranteeSupported = resourceGuaranteeSupported
+        self.resourceGuaranteeUnsupportedReason = resourceGuaranteeUnsupportedReason
+        self.resourceGuaranteeEnabled = resourceGuaranteeEnabled

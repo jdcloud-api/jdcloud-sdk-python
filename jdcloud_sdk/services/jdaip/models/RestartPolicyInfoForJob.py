@@ -29,6 +29,7 @@ class RestartPolicyInfoForJob(object):
 - `environment-failed`: 算力健康检测不通过。
 - `task-hang`: 任务卡住。
 - `process-inspection-failed`: 进程巡检失败。
+- `task-evict`: 资源被抢占或跨队列归还。
 
         :param taskHangTimeout: (Optional) 任务卡住超时时间，即检测任务卡住超过这个时间将会重启任务，单位：秒。默认：1800。可选范围：60 ~ 86400。
         :param processInspectionStartDelay: (Optional) 进程巡检启动时机，即当任务运行超过这个时间将会启动进程巡检，单位：秒。默认：300。可选范围：180 ~ 86400。

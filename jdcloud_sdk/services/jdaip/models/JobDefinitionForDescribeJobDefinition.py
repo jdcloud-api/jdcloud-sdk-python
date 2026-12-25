@@ -19,8 +19,9 @@
 
 class JobDefinitionForDescribeJobDefinition(object):
 
-    def __init__(self, jobDefinitionId=None, name=None, description=None, latestState=None, latestFailureReason=None, latestStartTime=None, latestEndTime=None, latestRunningTimeInSec=None, latestScheduledTime=None, latestScheduledMinusOneDay=None, permission=None, imageVisibility=None, imageId=None, imageName=None, imageUrl=None, userStartupCommand=None, resource=None, sharedMemory=None, storageSpaces=None, models=None, codes=None, buffalo=None, kuplusBuffaloId=None, notifyConfig=None, queuingTimeoutMinutes=None, charge=None, taskPriority=None, pin=None, ownerUser=None, ownerUserPin=None, createUser=None, createTime=None, updateUserId=None, updateUserName=None, updateTime=None):
+    def __init__(self, product=None, jobDefinitionId=None, name=None, description=None, latestState=None, latestFailureReason=None, latestStartTime=None, latestEndTime=None, latestRunningTimeInSec=None, latestScheduledTime=None, latestScheduledMinusOneDay=None, permission=None, imageVisibility=None, imageId=None, imageName=None, imageUrl=None, userStartupCommand=None, resource=None, sharedMemory=None, storageSpaces=None, models=None, codes=None, buffalo=None, kuplusBuffaloId=None, notifyConfig=None, queuingTimeoutMinutes=None, charge=None, taskPriority=None, pin=None, ownerUser=None, ownerUserPin=None, createUser=None, createTime=None, updateUserId=None, updateUserName=None, updateTime=None):
         """
+        :param product: (Optional) 当前定义已保存的规范产品信息；未绑定返回 null，不实时查询产品门户。
         :param jobDefinitionId: (Optional) 任务定义ID，唯一标识一个任务定义。
 **示例：** `jd-abc123def456`
 
@@ -79,6 +80,7 @@ class JobDefinitionForDescribeJobDefinition(object):
         :param updateTime: (Optional) 更新时间。
         """
 
+        self.product = product
         self.jobDefinitionId = jobDefinitionId
         self.name = name
         self.description = description

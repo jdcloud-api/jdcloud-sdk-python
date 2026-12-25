@@ -22,7 +22,7 @@ class CronScale(object):
     def __init__(self, cronExpr, desiredReplicas, ):
         """
         :param cronExpr:  Cron表达式，支持标准的5字段格式（分 时 日 月 周）
-        :param desiredReplicas:  期望副本数
+        :param desiredReplicas:  期望副本数。允许为 0（定时缩容到零）
         """
 
         self.cronExpr = cronExpr

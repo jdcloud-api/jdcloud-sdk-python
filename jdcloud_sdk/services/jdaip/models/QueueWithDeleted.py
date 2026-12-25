@@ -34,7 +34,7 @@ class QueueWithDeleted(object):
         :param priority: (Optional) 是否高优
         :param createTime: (Optional) 创建时间，秒
         :param deleteTime: (Optional) 删除时间，秒
-        :param desc: (Optional) 资源队列名称
+        :param desc: (Optional) 资源队列描述
         """
 
         self.id = id

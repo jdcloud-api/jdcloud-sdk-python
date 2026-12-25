@@ -19,7 +19,7 @@
 
 class CreateDatasetParam(object):
 
-    def __init__(self, datasetId=None, datasetName=None, datasetType=None, taskType=None, description=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageId=None, labels=None, markStatus=None, markFile=None, permission=None):
+    def __init__(self, datasetId=None, datasetName=None, datasetType=None, taskType=None, description=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageId=None, labels=None, markStatus=None, markFile=None, permission=None, filesetId=None):
         """
         :param datasetId: (Optional) 数据集ID，（创建【新版本】时生效且必填）
         :param datasetName: (Optional) 数据集名称。（创建【新数据集】生效且必填）
@@ -56,6 +56,7 @@ class CreateDatasetParam(object):
         :param markStatus: (Optional) 标注状态：未标注unmarked,已标注marked。 taskType="image-classification"时必填
         :param markFile: (Optional) 标注文件：仅支持oss，bucket后面部分的路径。 taskType="image-classification"时必填
         :param permission: (Optional) 数据集资源归属权限，支持(public,private)，默认为public。（创建【新数据集】生效）
+        :param filesetId: (Optional) （JPFS）File-Set文件集ID。 存储类型storageType=jpfs 且 挂载对象是Fileset时使用
         """
 
         self.datasetId = datasetId
@@ -72,3 +73,4 @@ class CreateDatasetParam(object):
         self.markStatus = markStatus
         self.markFile = markFile
         self.permission = permission
+        self.filesetId = filesetId

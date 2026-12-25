@@ -19,13 +19,20 @@
 
 class InferenceScaleSpec(object):
 
-    def __init__(self, scaleType=None, autoScale=None, cronScale=None):
+    def __init__(self, scaleType=None, autoScale=None, cronScale=None, resourceReservation=None):
         """
         :param scaleType: (Optional) scale type, auto:for autoScale, cron:for cronScale, none:no scale configured
-        :param autoScale: (Optional) 弹性伸缩参数
+        :param autoScale: (Optional) 指标扩缩容配置。scaleType=auto 时必传，scaleType=cron 或 none 时可省略。
         :param cronScale: (Optional) 定时伸缩规则列表
+        :param resourceReservation: (Optional) 缩容时的潮汐资源预留配置，与 autoScale、cronScale 平级，仅支持普通 Deployment 和 LWS，PD 不支持。
+开启时必须在同一请求提交有效的指标或定时扩缩容策略；定时模式至少需要一条有效规则。
+省略整个对象时保留已有配置，历史未配置时默认关闭；关闭或删除扩缩容规则时同步关闭资源预留。
+scaleType=none 时不能显式开启资源预留。资源预留功能的潮汐角色由后端固定为 producer，无需传入。
+该配置表示提供潮汐资源，与创建版本时 inferenceSpec.runtime.tidalResourceEnabled 使用潮汐资源（consumer）的配置分别定义。
+
         """
 
         self.scaleType = scaleType
         self.autoScale = autoScale
         self.cronScale = cronScale
+        self.resourceReservation = resourceReservation

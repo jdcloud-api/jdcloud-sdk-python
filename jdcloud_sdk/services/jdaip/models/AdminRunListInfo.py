@@ -19,7 +19,7 @@
 
 class AdminRunListInfo(object):
 
-    def __init__(self, runId=None, name=None, description=None, workspaceId=None, workspaceName=None, experimentId=None, experimentName=None, state=None, runningTimeInSec=None, taskPriority=None, bizType=None, resourceGroupId=None, resourceGroupName=None, userTags=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None):
+    def __init__(self, runId=None, name=None, description=None, workspaceId=None, workspaceName=None, experimentId=None, experimentName=None, state=None, runningTimeInSec=None, taskPriority=None, bizType=None, resourceGroupId=None, resourceGroupName=None, userTags=None, pin=None, ownerUserPin=None, ownerUser=None, createUser=None, createTime=None, updateUser=None, updateTime=None):
         """
         :param runId: (Optional) 微调运行ID，系统自动生成的唯一标识。
 
@@ -119,6 +119,14 @@ class AdminRunListInfo(object):
 
 资源所属主账号的用户标识。
 
+        :param ownerUserPin: (Optional) 归属用户pin。
+
+运行所属微调实验的所有者用户标识，便于资源归属管理。
+
+        :param ownerUser: (Optional) 归属用户名称。
+
+运行所属微调实验的所有者显示名称。
+
         :param createUser: (Optional) 创建用户名称。
 
 创建该微调运行的用户。
@@ -152,6 +160,8 @@ class AdminRunListInfo(object):
         self.resourceGroupName = resourceGroupName
         self.userTags = userTags
         self.pin = pin
+        self.ownerUserPin = ownerUserPin
+        self.ownerUser = ownerUser
         self.createUser = createUser
         self.createTime = createTime
         self.updateUser = updateUser

@@ -22,7 +22,7 @@ class ScaleMetric(object):
     def __init__(self, scaleUp=None, scaleDown=None):
         """
         :param scaleUp: (Optional) 扩容阈值。tokenUsage 必须为 1-100 的整数；cpu/gpu/memory 为 1-100；
-waitingRequestCount、timeToFirstTokenP99、decodeTransferQueue 允许 >= 0 的小数
+waitingRequestCount、timeToFirstTokenP99、decodeTransferQueue、qps 允许 >= 0 的小数
 
         :param scaleDown: (Optional) 缩容阈值，约束同 scaleUp；两者都配时必须小于 scaleUp
         """

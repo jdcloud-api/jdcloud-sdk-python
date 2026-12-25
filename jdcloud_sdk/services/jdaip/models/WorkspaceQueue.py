@@ -19,7 +19,7 @@
 
 class WorkspaceQueue(object):
 
-    def __init__(self, queueId=None, allModuleSupported=None, queueModules=None, allMemberSupported=None, queueMemberPins=None):
+    def __init__(self, queueId=None, allModuleSupported=None, queueModules=None, allMemberSupported=None, queueMemberPins=None, queueType=None, specCategory=None, logicAz=None, physicalCluster=None):
         """
         :param queueId: (Optional) 队列id。
         :param allModuleSupported: (Optional) true支持所有任务模块
@@ -30,9 +30,14 @@ class WorkspaceQueue(object):
 - finetune:精调实验
 - simulation:仿真任务
 - offlineTask:离线任务
+- offlineInference:离线推理
 
         :param allMemberSupported: (Optional) true所有成员可用
         :param queueMemberPins: (Optional) 队列可用成员，allUserSupported=false生效
+        :param queueType: (Optional) 队列类型，可选值：private/public/sec-vm/security
+        :param specCategory: (Optional) 规格分类，hpc表示gpu异构、gpu表示gpu云主机，公共池时不为空
+        :param logicAz: (Optional) 逻辑可用区，公共池时不为空
+        :param physicalCluster: (Optional) 物理集群，公共池时不为空
         """
 
         self.queueId = queueId
@@ -40,3 +45,7 @@ class WorkspaceQueue(object):
         self.queueModules = queueModules
         self.allMemberSupported = allMemberSupported
         self.queueMemberPins = queueMemberPins
+        self.queueType = queueType
+        self.specCategory = specCategory
+        self.logicAz = logicAz
+        self.physicalCluster = physicalCluster

@@ -19,7 +19,7 @@
 
 class RunParamForExperiment(object):
 
-    def __init__(self, name, finetuningConfig, datasets, resource, storageSpace, description=None, evalDatasetSource=None, evalDatasetSplitRatio=None, nodeAffinities=None, userTags=None, resourceGroupId=None):
+    def __init__(self, name, finetuningConfig, datasets, resource, storageSpace, description=None, evalDatasetSource=None, evalDatasetSplitRatio=None, nodeAffinities=None, userTags=None, resourceGroupId=None, product=None):
         """
         :param name:  微调运行名称。
 
@@ -110,6 +110,13 @@ key-value 键值对形式。
 ## 用途
 用于资源分组管理和成本分摊。
 
+        :param product: (Optional) 模型精调运行关联的产品，可选。
+
+## 约束
+- 传入时仅 productId 必填，productName、bgbu 可选
+- 仅内部账号支持绑定产品
+- 产品名称和所属BG/BU以产品门户返回的规范值为准
+
         """
 
         self.name = name
@@ -123,3 +130,4 @@ key-value 键值对形式。
         self.nodeAffinities = nodeAffinities
         self.userTags = userTags
         self.resourceGroupId = resourceGroupId
+        self.product = product

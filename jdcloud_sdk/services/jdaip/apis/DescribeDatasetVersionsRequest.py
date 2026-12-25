@@ -21,7 +21,7 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 
 class DescribeDatasetVersionsRequest(JDCloudRequest):
     """
-    获取数据集列表。
+    获取数据集版本列表。
 
 ## 接口查询说明
 

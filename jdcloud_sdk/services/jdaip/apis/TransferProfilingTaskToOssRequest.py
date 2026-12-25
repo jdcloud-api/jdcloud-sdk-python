@@ -27,8 +27,8 @@ class TransferProfilingTaskToOssRequest(JDCloudRequest):
 
 ## 注意事项
 
-- 仅状态为 `completed` 且结果未过保留期的采集任务才允许转存，否则返回400
-- 接口会先做一次过期判定：`completed` 但已超保留期的任务会被就地流转为 `expired`，随后被上面的 `completed` 校验拦下。因此结果已过期的任务同样不允许转存
+- 仅状态为 `success` 且结果未过保留期的采集任务才允许转存，否则返回400
+- 接口会先做一次过期判定：`success` 但已超保留期的任务会被就地流转为 `expired`，随后被上面的 `success` 校验拦下。因此结果已过期的任务同样不允许转存
 - `pending`/`running`/`failed` 状态的任务不允许转存：前两者结果尚未生成或不完整，后者没有可用结果
 - 校验不通过时不会创建任何转存记录，也不会下发转存作业
 - 需确保目标OSS Bucket已存在且有写入权限

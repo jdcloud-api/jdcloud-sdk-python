@@ -45,6 +45,9 @@ class CreateQueueParameters(object):
         self.desc = None
         self.gpuQuotas = None
         self.cpuQuota = None
+        self.dequeueStrategy = None
+        self.idleResourceSharingMode = None
+        self.dynamicDeserved = None
         self.taskPriority = None
         self.taskPreempt = None
 
@@ -65,6 +68,24 @@ class CreateQueueParameters(object):
         :param cpuQuota: (Optional) CPU和内存资源配额；未配置普通资源配额时可不传
         """
         self.cpuQuota = cpuQuota
+
+    def setDequeueStrategy(self, dequeueStrategy):
+        """
+        :param dequeueStrategy: (Optional) 队列出队策略，traverse 表示遍历，fifo 表示先进先出
+        """
+        self.dequeueStrategy = dequeueStrategy
+
+    def setIdleResourceSharingMode(self, idleResourceSharingMode):
+        """
+        :param idleResourceSharingMode: (Optional) 闲时资源共享模式，strict 表示严格模式，elastic 表示弹性模式
+        """
+        self.idleResourceSharingMode = idleResourceSharingMode
+
+    def setDynamicDeserved(self, dynamicDeserved):
+        """
+        :param dynamicDeserved: (Optional) 是否开启动态 Deserved，仅公共池下的资源队列使用；开启后队列应得额度随队列内普通任务的资源申请量动态调整，不低于配置的应得额度，且不超过队列最大额度；不传表示不配置该开关，默认关闭
+        """
+        self.dynamicDeserved = dynamicDeserved
 
     def setTaskPriority(self, taskPriority):
         """

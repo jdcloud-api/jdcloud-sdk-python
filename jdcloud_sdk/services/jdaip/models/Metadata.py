@@ -19,9 +19,10 @@
 
 class Metadata(object):
 
-    def __init__(self, name, description=None, nodes=None, replicas=None, version=None, vpcId=None, vpcName=None):
+    def __init__(self, name, description=None, svcDescription=None, nodes=None, replicas=None, version=None, vpcId=None, vpcName=None):
         """
         :param description: (Optional) 推理服务的简单描述
+        :param svcDescription: (Optional) 服务描述
         :param name:  推理服务名字，多个版本名字相同
         :param nodes: (Optional) 推理服务单个实例占用的节点数, 大于1时为分布式部署
         :param replicas: (Optional) 推理服务的副本数（实例数）
@@ -31,6 +32,7 @@ class Metadata(object):
         """
 
         self.description = description
+        self.svcDescription = svcDescription
         self.name = name
         self.nodes = nodes
         self.replicas = replicas

@@ -19,11 +19,13 @@
 
 class FlavorSoldInfoSpec(object):
 
-    def __init__(self, poolType, flavorConfigs, ):
+    def __init__(self, poolType, flavorConfigs, queueId=None):
         """
         :param poolType:  资源池类型。`public` 为公共资源池，`exclusive` 为专享公共池。
         :param flavorConfigs:  已选规格配置列表。
+        :param queueId: (Optional) 公共池队列ID，仅 poolType=public 时生效，公共池队列不由本仓库维护时由调用方传入。
         """
 
         self.poolType = poolType
         self.flavorConfigs = flavorConfigs
+        self.queueId = queueId

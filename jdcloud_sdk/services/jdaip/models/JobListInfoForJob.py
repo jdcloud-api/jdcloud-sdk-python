@@ -19,7 +19,7 @@
 
 class JobListInfoForJob(object):
 
-    def __init__(self, jobId=None, name=None, workspaceId=None, workspaceName=None, state=None, failureType=None, failureReason=None, restartCount=None, jobType=None, privileged=None, secJob=None, supportExportModel=None, runningTimeInSec=None, charge=None, replica=None, queueId=None, queueType=None, flavorId=None, flavorInfo=None, taskPriority=None, gpuDeviceModel=None, vcudaCore=None, cpuMilli=None, memoryMiB=None, roleResource=None, internetEgress=None, instanceInfo=None, resourceState=None, permission=None, resourceGroupId=None, resourceGroupName=None, userTags=None, ownerUserPin=None, ownerUser=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None):
+    def __init__(self, jobId=None, name=None, workspaceId=None, workspaceName=None, state=None, failureType=None, failureReason=None, restartCount=None, jobType=None, privileged=None, secJob=None, supportExportModel=None, runningTimeInSec=None, charge=None, replica=None, queueId=None, queueType=None, flavorId=None, flavorInfo=None, taskPriority=None, gpuDeviceModel=None, vcudaCore=None, cpuMilli=None, memoryMiB=None, roleResource=None, internetEgress=None, instanceInfo=None, resourceState=None, permission=None, resourceGroupId=None, resourceGroupName=None, product=None, userTags=None, ownerUserPin=None, ownerUser=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None, startTime=None, completionTime=None):
         """
         :param jobId: (Optional) 训练任务ID，唯一标识一个训练任务。
 **示例：** `job-abc123def456`
@@ -62,9 +62,10 @@ class JobListInfoForJob(object):
 
 **可选值：** `pytorch`, `ray`, `batch`
 
-        :param privileged: (Optional) 是否为用户训练主容器开启容器特权模式。
+        :param privileged: (Optional) 是否为用户训练主容器开启容器特权模式（最终生效值）。
         :param secJob: (Optional) 是否为安全训练任务。
-        :param supportExportModel: (Optional) 是否支持导出模型。
+        :param supportExportModel: (Optional) 是否支持模型导出。安全训练任务配置了 `/output` 且输出未被清理时返回 `true`。
+
         :param runningTimeInSec: (Optional) 任务运行时长，单位：秒。
 
 **说明：** 从任务开始运行到当前或结束的时间
@@ -113,6 +114,7 @@ class JobListInfoForJob(object):
 
         :param resourceGroupId: (Optional) 资源组ID。
         :param resourceGroupName: (Optional) 资源组名称。
+        :param product: (Optional) 训练任务关联的产品，未绑定时为空。
         :param userTags: (Optional) 用户自定义标签列表。
         :param ownerUserPin: (Optional) 归属用户 pin。
         :param ownerUser: (Optional) 归属用户名称。
@@ -121,6 +123,8 @@ class JobListInfoForJob(object):
         :param createTime: (Optional) 创建时间。
         :param updateUser: (Optional) 更新用户名称。
         :param updateTime: (Optional) 更新时间。
+        :param startTime: (Optional) 开始时间。
+        :param completionTime: (Optional) 结束时间。
         """
 
         self.jobId = jobId
@@ -154,6 +158,7 @@ class JobListInfoForJob(object):
         self.permission = permission
         self.resourceGroupId = resourceGroupId
         self.resourceGroupName = resourceGroupName
+        self.product = product
         self.userTags = userTags
         self.ownerUserPin = ownerUserPin
         self.ownerUser = ownerUser
@@ -162,3 +167,5 @@ class JobListInfoForJob(object):
         self.createTime = createTime
         self.updateUser = updateUser
         self.updateTime = updateTime
+        self.startTime = startTime
+        self.completionTime = completionTime

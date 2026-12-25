@@ -21,9 +21,9 @@ class JpfsBillingInfo(object):
 
     def __init__(self, chargeMode=None, chargeUnit=None, chargeDuration=None):
         """
-        :param chargeMode: (Optional) 计费模式
-        :param chargeUnit: (Optional) 计费时长单位
-        :param chargeDuration: (Optional) 计费时长
+        :param chargeMode: (Optional) 计费模式；postpaid_by_duration为按配置，prepaid_by_duration为包年包月
+        :param chargeUnit: (Optional) 包年包月计费周期单位；按配置时不返回
+        :param chargeDuration: (Optional) 包年包月计费周期长度；按配置时不返回
         """
 
         self.chargeMode = chargeMode

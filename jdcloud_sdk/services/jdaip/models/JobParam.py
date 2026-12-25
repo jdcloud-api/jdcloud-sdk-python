@@ -19,7 +19,7 @@
 
 class JobParam(object):
 
-    def __init__(self, name, imageVisibility, imageId, imageUrl, jobType, command, description=None, replica=None, minAvailable=None, taskPriority=None, envs=None, resource=None, storageSpaces=None, localStorage=None, datasets=None, techDatasets=None, models=None, roleResource=None, privileged=None, internetEgress=None, advancedConfig=None, restartPolicy=None, healthCheckPolicy=None, permission=None, nodeAffinities=None, codes=None, queuingTimeoutMinutes=None, userTags=None, resourceGroupId=None, profilingEnable=None):
+    def __init__(self, name, imageVisibility, imageId, imageUrl, jobType, command, description=None, replica=None, minAvailable=None, taskPriority=None, envs=None, resource=None, storageSpaces=None, localStorage=None, datasets=None, techDatasets=None, models=None, roleResource=None, privileged=None, internetEgress=None, advancedConfig=None, restartPolicy=None, healthCheckPolicy=None, permission=None, nodeAffinities=None, codes=None, queuingTimeoutMinutes=None, userTags=None, resourceGroupId=None, profilingEnable=None, userNotifyConfig=None, product=None):
         """
         :param name:  训练任务名称。
 
@@ -66,6 +66,10 @@ class JobParam(object):
 **注意：** 大小写敏感，必须使用小写
 
         :param command:  启动命令，指定训练脚本的执行方式。
+
+**限制：**
+- 不能为空（去除首尾空白后）
+- 长度不超过 4096 个字符（按 Unicode 字符数计算，中英文均按字符计数）
 
 **常用格式：**
 - Python 脚本：`python /mnt/ws/train.py [参数]`
@@ -156,12 +160,12 @@ class JobParam(object):
 
         :param privileged: (Optional) 是否为用户训练主容器开启容器特权模式，默认值为 `false`。
 
-**开启条件：**
-- 仅支持工作空间绑定的资源队列，公共资源池和共享资源池不支持
-- 仅支持整机 GPU 任务：`Ascend` 前缀型号要求单实例申请 16 卡，其他非空 GPU 型号要求单实例申请 8 卡
-- Ray 任务的 Head 和全部 Worker 角色都必须满足整机条件
+**专属资源池：**使用本字段传入的值，要求整机 GPU（`Ascend` 前缀型号 16 卡，其他非空 GPU 型号 8 卡），
+Ray 全部角色都须满足；不满足时返回参数错误，不静默降级。
 
-不满足开启条件时，创建接口返回参数错误，不会静默降级为 `false`。
+**公共资源池 / 共享资源池：**忽略本字段，由规格的特权标记与承载集群范围裁定（标记开启且集群为内场时开启，
+外场不开但任务正常创建，集群范围无法确认时创建失败）。Ray 按角色独立裁定，本字段返回值为任一角色开启即
+`true`，精确结果见 `roleResource.roles[].privileged`。
 
         :param internetEgress: (Optional) 出公网配置（任务级，公共资源池和共享资源池训练任务生效）。不需要出公网时不传此参数。
 
@@ -261,6 +265,14 @@ class JobParam(object):
 - 资源瓶颈分析
 - 模型训练优化
 
+        :param userNotifyConfig: (Optional) 用户通知投递配置列表（event → channels 映射）
+        :param product: (Optional) 训练任务关联的产品，可选。
+
+**约束：**
+- 传入时仅 productId 必填，productName、bgbu 可选
+- 仅内部账号支持绑定产品
+- 产品名称和所属BG/BU以产品门户返回的规范值为准
+
         """
 
         self.name = name
@@ -293,3 +305,5 @@ class JobParam(object):
         self.userTags = userTags
         self.resourceGroupId = resourceGroupId
         self.profilingEnable = profilingEnable
+        self.userNotifyConfig = userNotifyConfig
+        self.product = product

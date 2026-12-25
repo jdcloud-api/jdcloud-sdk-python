@@ -19,7 +19,7 @@
 
 class JobDetailInfoForJob(object):
 
-    def __init__(self, jobId=None, name=None, state=None, failureType=None, failureReason=None, restartCount=None, jobType=None, minAvailable=None, batchSummary=None, privileged=None, secJob=None, supportExportModel=None, runningTimeInSec=None, description=None, imageVisibility=None, imageId=None, imageNameSnapshot=None, imageUrlSnapshot=None, command=None, replica=None, envs=None, resource=None, storageSpaces=None, storageSpacesObject=None, localStorage=None, datasets=None, techDatasets=None, models=None, codes=None, pods=None, charge=None, logCollectConfig=None, roleResource=None, internetEgress=None, advancedConfig=None, restartPolicy=None, healthCheckPolicy=None, permission=None, nodeAffinities=None, resourceGroupId=None, resourceGroupName=None, userTags=None, taskPriority=None, profilingEnable=None, ownerUserPin=None, ownerUser=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None):
+    def __init__(self, jobId=None, name=None, state=None, failureType=None, failureReason=None, restartCount=None, jobType=None, minAvailable=None, batchSummary=None, privileged=None, secJob=None, supportExportModel=None, runningTimeInSec=None, description=None, imageVisibility=None, imageId=None, imageNameSnapshot=None, imageUrlSnapshot=None, command=None, replica=None, envs=None, resource=None, storageSpaces=None, storageSpacesObject=None, localStorage=None, datasets=None, techDatasets=None, models=None, codes=None, pods=None, charge=None, logCollectConfig=None, roleResource=None, internetEgress=None, advancedConfig=None, restartPolicy=None, healthCheckPolicy=None, permission=None, nodeAffinities=None, resourceGroupId=None, resourceGroupName=None, product=None, userTags=None, taskPriority=None, profilingEnable=None, ownerUserPin=None, ownerUser=None, pin=None, createUser=None, createTime=None, updateUser=None, updateTime=None, startTime=None, completionTime=None, userNotifyConfig=None):
         """
         :param jobId: (Optional) 训练任务ID。
         :param name: (Optional) 训练任务名称。
@@ -52,7 +52,8 @@ class JobDetailInfoForJob(object):
         :param batchSummary: (Optional) Batch 任务的逻辑副本状态统计；非 Batch 任务不返回。
         :param privileged: (Optional) 是否为用户训练主容器开启容器特权模式。
         :param secJob: (Optional) 是否为安全训练任务。
-        :param supportExportModel: (Optional) 是否支持导出模型。
+        :param supportExportModel: (Optional) 是否支持模型导出。安全训练任务配置了 `/output` 且输出未被清理时返回 `true`。
+
         :param runningTimeInSec: (Optional) 持续时间，单位为秒。
         :param description: (Optional) 训练任务的描述信息。
         :param imageVisibility: (Optional) 镜像可见性。可选值：[public, private]。
@@ -87,6 +88,7 @@ class JobDetailInfoForJob(object):
         :param nodeAffinities: (Optional) 节点亲和性配置。
         :param resourceGroupId: (Optional) 资源组ID。
         :param resourceGroupName: (Optional) 资源组名称。
+        :param product: (Optional) 训练任务关联的产品，未绑定时为空。
         :param userTags: (Optional) 用户自定义标签列表。
         :param taskPriority: (Optional) 任务优先级。共享资源池创建时必填，范围 `1..9`。
         :param profilingEnable: (Optional) 是否开启性能分析。
@@ -105,6 +107,9 @@ class JobDetailInfoForJob(object):
         :param createTime: (Optional) 创建时间。
         :param updateUser: (Optional) 更新用户名称。
         :param updateTime: (Optional) 更新时间。
+        :param startTime: (Optional) 开始时间。
+        :param completionTime: (Optional) 结束时间。
+        :param userNotifyConfig: (Optional) 用户通知投递配置列表（event → channels 映射）
         """
 
         self.jobId = jobId
@@ -148,6 +153,7 @@ class JobDetailInfoForJob(object):
         self.nodeAffinities = nodeAffinities
         self.resourceGroupId = resourceGroupId
         self.resourceGroupName = resourceGroupName
+        self.product = product
         self.userTags = userTags
         self.taskPriority = taskPriority
         self.profilingEnable = profilingEnable
@@ -158,3 +164,6 @@ class JobDetailInfoForJob(object):
         self.createTime = createTime
         self.updateUser = updateUser
         self.updateTime = updateTime
+        self.startTime = startTime
+        self.completionTime = completionTime
+        self.userNotifyConfig = userNotifyConfig

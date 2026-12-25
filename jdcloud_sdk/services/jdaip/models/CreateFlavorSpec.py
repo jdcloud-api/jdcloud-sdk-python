@@ -19,7 +19,7 @@
 
 class CreateFlavorSpec(object):
 
-    def __init__(self, flavorId, category, cpu, memoryMb, gpu=None, gpuMemoryGb=None, gpuDeviceName=None, rdma=None, gray=None, online=None, allowInternet=None, schedulerLabels=None):
+    def __init__(self, flavorId, category, cpu, memoryMb, gpu=None, gpuMemoryGb=None, storageGb=None, gpuDeviceName=None, rdma=None, gray=None, online=None, allowInternet=None, enablePrivileged=None, schedulerLabels=None, resourcePackFlavor=None):
         """
         :param flavorId:  规格ID。
         :param category:  规格类型。
@@ -27,12 +27,15 @@ class CreateFlavorSpec(object):
         :param memoryMb:  内存大小，单位MB。
         :param gpu: (Optional) GPU卡数。
         :param gpuMemoryGb: (Optional) 单卡显存大小，单位GB。
+        :param storageGb: (Optional) 存储大小GB。
         :param gpuDeviceName: (Optional) GPU设备名。
         :param rdma: (Optional) 是否支持RDMA。
         :param gray: (Optional) 是否为灰度规格。
         :param online: (Optional) 是否上架。
         :param allowInternet: (Optional) 是否允许公网访问。
+        :param enablePrivileged: (Optional) 是否允许开启容器特权。
         :param schedulerLabels: (Optional) 调度标签列表。
+        :param resourcePackFlavor: (Optional) 资源包规格标识，规格与计费项通过该标识关联。未配置为空串。
         """
 
         self.flavorId = flavorId
@@ -41,9 +44,12 @@ class CreateFlavorSpec(object):
         self.memoryMb = memoryMb
         self.gpu = gpu
         self.gpuMemoryGb = gpuMemoryGb
+        self.storageGb = storageGb
         self.gpuDeviceName = gpuDeviceName
         self.rdma = rdma
         self.gray = gray
         self.online = online
         self.allowInternet = allowInternet
+        self.enablePrivileged = enablePrivileged
         self.schedulerLabels = schedulerLabels
+        self.resourcePackFlavor = resourcePackFlavor

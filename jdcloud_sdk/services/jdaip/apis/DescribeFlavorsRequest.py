@@ -57,7 +57,7 @@ class DescribeFlavorsParameters(object):
 
     def setCategory(self, category):
         """
-        :param category: (Optional) 规格类型。
+        :param category: (Optional) 规格类型。按资源池是否包含该类型过滤。
         """
         self.category = category
 

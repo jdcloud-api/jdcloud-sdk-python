@@ -27,12 +27,7 @@ class StartNotebookRequest(JDCloudRequest):
 - 只允许停止状态(stopped)时操作。
 - 如果Notebook已经是运行状态(running)，则不会做任何操作。
 - 如果是其它状态，接口会返回错误。
-
-## 资源配置变更
-启动时支持更换资源配置(仅私有资源池):
-- 在公共资源池中的Notebook不允许变更资源配置，workloadSpec参数只能传null。
-- 在私有资源池中的Notebook不允许变更为公共资源池，但允许更换私有资源池中的其它队列。
-- 支持在启动时更换公网访问配置(LB)，或移除公网访问配置。公共资源池可通过lbEnable=true开启公网访问。
+- 如需变更资源配置、公网访问配置，请在停止状态下调用updateResourceProperties接口。
 
     """
 
@@ -60,23 +55,22 @@ class StartNotebookParameters(object):
 
     def setWorkloadSpec(self, workloadSpec):
         """
-        :param workloadSpec: (Optional) 更换资源配置。不需要更换时需要传null。
-限制条件:
-在公共资源池中的Notebook不允许变更资源配置，只能传null。
-在私有资源池中的Notebook不允许变更为公共资源池，但允许更换私有资源池中的其它队列。
+        :param workloadSpec: (Optional) **已废弃：** 更换资源配置。启动接口不再支持变更资源配置，请在停止状态下使用updateResourceProperties接口。
 
         """
         self.workloadSpec = workloadSpec
 
     def setLbSpec(self, lbSpec):
         """
-        :param lbSpec: (Optional) 只支持私有资源池中的Notebook可以更换公网访问配置，公共资源池可通过lbEnable=true开启公网访问。不需要更换时需要传null。
+        :param lbSpec: (Optional) **已废弃：** 更换公网访问配置。启动接口不再支持变更公网访问配置，请在停止状态下使用updateResourceProperties接口。
+
         """
         self.lbSpec = lbSpec
 
     def setRemoveLb(self, removeLb):
         """
-        :param removeLb: (Optional) 是否移除公网访问配置。
+        :param removeLb: (Optional) **已废弃：** 是否移除公网访问配置。启动接口不再支持移除公网访问配置，请在停止状态下使用updateResourceProperties接口。
+
         """
         self.removeLb = removeLb
 

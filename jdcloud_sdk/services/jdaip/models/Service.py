@@ -19,12 +19,13 @@
 
 class Service(object):
 
-    def __init__(self, createTime=None, deployType=None, serviceType=None, name=None, running=None, serviceId=None, address=None, innerAddress=None, resourceState=None, vpcAddress=None, accessToken=None, gatewayType=None, dgAddress=None, dgInnerAddress=None, qps=None, productId=None, productName=None, bgbu=None, total=None):
+    def __init__(self, createTime=None, deployType=None, serviceType=None, name=None, svcDescription=None, running=None, serviceId=None, address=None, innerAddress=None, resourceState=None, vpcAddress=None, accessToken=None, gatewayType=None, dgAddress=None, dgInnerAddress=None, qps=None, productId=None, productName=None, bgbu=None, resource=None, total=None):
         """
         :param createTime: (Optional) 服务创建时间
         :param deployType: (Optional) 部署类型（custom, llm)
         :param serviceType: (Optional) 在线服务类型
         :param name: (Optional) 服务名称
+        :param svcDescription: (Optional) 服务描述
         :param running: (Optional) 该服务中运行的版本数
         :param serviceId: (Optional) 服务ID
         :param address: (Optional) 推理服务统一调用地址
@@ -39,6 +40,7 @@ class Service(object):
         :param productId: (Optional) 服务关联的产品ID
         :param productName: (Optional) 服务关联的产品名称，层级之间使用连字符分隔
         :param bgbu: (Optional) 服务关联产品所属BG/BU
+        :param resource: (Optional) 在线服务资源信息
         :param total: (Optional) 该服务中总版本数
         """
 
@@ -46,6 +48,7 @@ class Service(object):
         self.deployType = deployType
         self.serviceType = serviceType
         self.name = name
+        self.svcDescription = svcDescription
         self.running = running
         self.serviceId = serviceId
         self.address = address
@@ -60,4 +63,5 @@ class Service(object):
         self.productId = productId
         self.productName = productName
         self.bgbu = bgbu
+        self.resource = resource
         self.total = total

@@ -19,7 +19,7 @@
 
 class ModelVersionInfo(object):
 
-    def __init__(self, modelId=None, modelName=None, modelDescription=None, version=None, versionDesc=None, sourceType=None, baseModelId=None, baseModelName=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageUri=None, storageId=None, cfsVpcId=None, modelIntroduction=None, labels=None, modelType=None, createTime=None, workspaceId=None, pin=None, createUser=None, updateTime=None, updateUser=None, experimentId=None, experimentRunId=None, ownerUser=None, ownerUserPin=None, permission=None):
+    def __init__(self, modelId=None, modelName=None, modelDescription=None, version=None, versionDesc=None, sourceType=None, baseModelId=None, baseModelName=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageUri=None, storageId=None, cfsVpcId=None, modelIntroduction=None, labels=None, modelType=None, createTime=None, workspaceId=None, pin=None, createUser=None, updateTime=None, updateUser=None, experimentId=None, experimentRunId=None, ownerUser=None, ownerUserPin=None, permission=None, filesetId=None):
         """
         :param modelId: (Optional) 模型ID。
         :param modelName: (Optional) 模型名称。
@@ -58,6 +58,7 @@ class ModelVersionInfo(object):
         :param ownerUser: (Optional) 归属用户名称。
         :param ownerUserPin: (Optional) 归属用户pin。
         :param permission: (Optional) 模型资源归属权限，支持(public,private)。
+        :param filesetId: (Optional) （JPFS）File-Set文件集ID。
         """
 
         self.modelId = modelId
@@ -89,3 +90,4 @@ class ModelVersionInfo(object):
         self.ownerUser = ownerUser
         self.ownerUserPin = ownerUserPin
         self.permission = permission
+        self.filesetId = filesetId

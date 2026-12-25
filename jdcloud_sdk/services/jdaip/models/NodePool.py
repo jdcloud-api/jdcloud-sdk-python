@@ -26,7 +26,7 @@ class NodePool(object):
         :param name: (Optional) 节点池名称
         :param bizType: (Optional) 业务类型-离线/在线/混部
         :param poolType: (Optional) 节点池类型，combined：异构节点池；general：云主机节点池；mixture：混合节点池；security：安全HPC节点池；sec-vm：安全VM节点池
-        :param chargeType: (Optional) 计费方式，pack：包年包月；advance：预付费
+        :param chargeType: (Optional) 计费方式，pack：包年包月；advance：按配置
         :param nodeCount: (Optional) 节点数量
         :param topology: (Optional) 是否支持网络拓扑；0：不支持，1：支持
         :param status: (Optional) 状态，creating:创建中；ready:运行中；fail:创建失败

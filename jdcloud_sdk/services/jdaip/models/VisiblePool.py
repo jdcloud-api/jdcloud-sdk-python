@@ -19,14 +19,14 @@
 
 class VisiblePool(object):
 
-    def __init__(self, clusterId=None, poolId=None, poolName=None, description=None, poolType=None, category=None, hpcClusterName=None):
+    def __init__(self, clusterId=None, poolId=None, poolName=None, description=None, poolType=None, categories=None, hpcClusterName=None):
         """
         :param clusterId: (Optional) 所属集群ID。
         :param poolId: (Optional) 资源池ID。
         :param poolName: (Optional) 资源池名称。默认由 Scale GetNodePool 接口获取；force=true 且 Scale 不可用时可作为兜底值。
         :param description: (Optional) 资源池描述。
         :param poolType: (Optional) 资源池类型。`public` 为公共资源池，`exclusive` 为专享公共池。
-        :param category: (Optional) 资源池规格类型。
+        :param categories: (Optional) 资源池包含的规格类型，按字典序排列。
         :param hpcClusterName: (Optional) HPC物理集群名称。
         """
 
@@ -35,5 +35,5 @@ class VisiblePool(object):
         self.poolName = poolName
         self.description = description
         self.poolType = poolType
-        self.category = category
+        self.categories = categories
         self.hpcClusterName = hpcClusterName

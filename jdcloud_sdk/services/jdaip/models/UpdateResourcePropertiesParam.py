@@ -19,7 +19,7 @@
 
 class UpdateResourcePropertiesParam(object):
 
-    def __init__(self, imageSource=None, imageId=None, lbSpec=None, workloadSpec=None, storages=None, datasets=None, techDatasets=None, models=None, codes=None, envs=None, nodeAffinities=None, rdma=None, sshSpec=None, taskPriority=None):
+    def __init__(self, imageSource=None, imageId=None, lbSpec=None, workloadSpec=None, storages=None, datasets=None, techDatasets=None, models=None, codes=None, envs=None, nodeAffinities=None, rdma=None, sshSpec=None, taskPriority=None, product=None):
         """
         :param imageSource: (Optional) 镜像来源，指定新镜像的来源类型。
 
@@ -46,9 +46,19 @@ class UpdateResourcePropertiesParam(object):
 
         :param workloadSpec: (Optional) 工作负载资源配置，用于更新计算资源。
 
+## 更新语义（整套覆盖）
+- 传null表示不修改资源配置；一旦传入则按整套覆盖处理，无部分更新
+- queueId：必传
+- 私有资源池：cpuM、memoryMiB必传，deviceModel/vcudaCore按需传
+- 公共/专享资源池：flavorId、logicAzCode必传；cpuM/memoryMiB/deviceModel/vcudaCore由规格决定，用户传值不生效
+- 公共池子队列场景下，仅flavorId必传
+
 ## 更新限制
-- 公共/专享资源池不允许变更资源配置
-- 私有资源池允许更换队列和资源配置
+- 安全队列(`security`/`sec-vm`)中的Notebook不允许变更资源属性(整个接口均被拒绝)
+- 不允许将资源配置变更为安全队列(`security`/`sec-vm`)
+- 公共组(public公共池/exclusive专享池)内部：可更换队列与规格
+- 私有资源池(private)内部：可更换队列与资源配置
+- 公共组与私有资源池之间不允许互改
 
         :param storages: (Optional) 存储空间配置，用于更新存储挂载。
 
@@ -121,6 +131,14 @@ class UpdateResourcePropertiesParam(object):
   - 空间私有队列：开启调度优先级时必填。
   - 公共队列：不支持设置。
 
+        :param product: (Optional) 关联产品，可选。用于绑定或换绑产品。
+
+## 说明
+- 需在 Notebook 停止状态下修改
+- 传 null 表示不修改产品归属
+- 只认 productId，productName/bgbu 以产品门户返回值为准
+- 不支持传空值解绑
+
         """
 
         self.imageSource = imageSource
@@ -137,3 +155,4 @@ class UpdateResourcePropertiesParam(object):
         self.rdma = rdma
         self.sshSpec = sshSpec
         self.taskPriority = taskPriority
+        self.product = product

@@ -23,7 +23,10 @@ class CreateModelExportRequest(JDCloudRequest):
     """
     创建导出模型任务。
 
-将指定训练任务产出的模型导出到用户指定的存储位置，支持指定模型格式和框架。
+将安全训练任务 `/output` 下的模型导出到用户指定的 OSS 位置。支持 `running`、`success`、
+`partial-success`、`failed` 和 `stopped` 状态；运行中的任务必须指定 `/output` 下的具体子目录。
+
+导出前会进行模型校验和存储空间检查。空间不足时，请扩容安全存储或清理无用文件后重试。
 
     """
 

@@ -29,7 +29,7 @@ class InferenceSpec(object):
         :param metadata:  推理服务元数据（如：名字，ID等）
         :param models:  推理服务加载的模型信息（如：模型名字，存放地址，挂载路径）
         :param resource: (Optional) 推理服务所需资源（如：CPU， 内存等）。非多角色分离模式时，该字段为必填项
-        :param runtime:  推理服务运行环境（如：镜像，命令行，环境变量等）
+        :param runtime:  推理服务运行环境（如：镜像，命令行，环境变量等）。
         :param roleSet: (Optional) 多角色部署配置
         """
 

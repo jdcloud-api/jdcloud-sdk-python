@@ -19,16 +19,22 @@
 
 class ServiceVersion(object):
 
-    def __init__(self, name=None, serviceId=None, permission=None, deployType=None, ownerUser=None, ownerUserPin=None, version=None, inferenceId=None, status=None, taskPriority=None, runningPods=None, totalPods=None, failedPods=None, replicas=None, trafficPercent=None, resource=None, roleSet=None, createUser=None, createUserPin=None, createTime=None, updateTime=None, userTags=None, resourceGroupInfo=None):
+    def __init__(self, name=None, serviceId=None, permission=None, deployType=None, serviceType=None, smartRouterConfig=None, ownerUser=None, ownerUserPin=None, svcDescription=None, version=None, inferenceId=None, regionId=None, queueId=None, qps=None, status=None, taskPriority=None, runningPods=None, totalPods=None, failedPods=None, resourceState=None, resourceAmount=None, replicas=None, trafficPercent=None, service=None, metadata=None, models=None, codes=None, resource=None, runtime=None, charge=None, roleSet=None, currentRolloutId=None, createUser=None, createUserPin=None, createTime=None, updateTime=None, userTags=None, resourceGroupInfo=None):
         """
         :param name: (Optional) 服务名称
         :param serviceId: (Optional) 服务ID
         :param permission: (Optional) 服务可见性，public：公开，private：私有
         :param deployType: (Optional) 服务部署方式
+        :param serviceType: (Optional) 在线服务类型
+        :param smartRouterConfig: (Optional) 智能路由配置，仅智能路由服务返回
         :param ownerUser: (Optional) 服务所有者展示名称
         :param ownerUserPin: (Optional) 服务所有者PIN
+        :param svcDescription: (Optional) 服务描述，所有版本共享同一服务维度描述
         :param version: (Optional) 推理服务版本，从1开始依次递增
         :param inferenceId: (Optional) 推理服务版本ID
+        :param regionId: (Optional) 地域ID
+        :param queueId: (Optional) 推理服务资源所在队列ID
+        :param qps: (Optional) 推理服务限流阈值（QPS）
         :param status: (Optional) 版本状态
         :param taskPriority: (Optional) 任务调度优先级，数值越大，优先级越高。
 **取值范围：** 1 ~ 9
@@ -38,10 +44,19 @@ class ServiceVersion(object):
         :param runningPods: (Optional) 当前运行的Pod数量
         :param totalPods: (Optional) 当前Pod总数
         :param failedPods: (Optional) 当前异常Pod数量
+        :param resourceState: (Optional) 资源在集群中的空闲状态，值为空表示空闲，in-use表示资源已被占用
+        :param resourceAmount: (Optional) 当前资源实例数量
         :param replicas: (Optional) 版本期望实例数量
         :param trafficPercent: (Optional) 当前版本流量占比
-        :param resource: (Optional) 版本资源配置
+        :param service: (Optional) 推理服务相关信息；版本列表不执行额外网关查询
+        :param metadata: (Optional) 推理服务元数据
+        :param models: (Optional) 推理服务加载的模型信息；返回版本记录中已保存的数据
+        :param codes: (Optional) 推理服务挂载代码；返回版本记录中已保存的数据
+        :param resource: (Optional) 推理服务所需完整资源配置
+        :param runtime: (Optional) 推理服务运行环境
+        :param charge: (Optional) 计费信息；池化资源按版本资源ID批量查询返回
         :param roleSet: (Optional) 多角色部署配置；多角色版本复用各角色的资源与Pod统计结构
+        :param currentRolloutId: (Optional) 当前绑定的滚动更新记录ID
         :param createUser: (Optional) 版本创建者展示名称
         :param createUserPin: (Optional) 版本创建者PIN
         :param createTime: (Optional) 版本创建时间
@@ -54,19 +69,34 @@ class ServiceVersion(object):
         self.serviceId = serviceId
         self.permission = permission
         self.deployType = deployType
+        self.serviceType = serviceType
+        self.smartRouterConfig = smartRouterConfig
         self.ownerUser = ownerUser
         self.ownerUserPin = ownerUserPin
+        self.svcDescription = svcDescription
         self.version = version
         self.inferenceId = inferenceId
+        self.regionId = regionId
+        self.queueId = queueId
+        self.qps = qps
         self.status = status
         self.taskPriority = taskPriority
         self.runningPods = runningPods
         self.totalPods = totalPods
         self.failedPods = failedPods
+        self.resourceState = resourceState
+        self.resourceAmount = resourceAmount
         self.replicas = replicas
         self.trafficPercent = trafficPercent
+        self.service = service
+        self.metadata = metadata
+        self.models = models
+        self.codes = codes
         self.resource = resource
+        self.runtime = runtime
+        self.charge = charge
         self.roleSet = roleSet
+        self.currentRolloutId = currentRolloutId
         self.createUser = createUser
         self.createUserPin = createUserPin
         self.createTime = createTime

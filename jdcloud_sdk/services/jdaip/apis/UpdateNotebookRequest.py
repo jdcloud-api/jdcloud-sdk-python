@@ -29,6 +29,18 @@ class UpdateNotebookRequest(JDCloudRequest):
 - permission: 资源归属权限
 - ownerUserPin: 资源归属用户
 - internetEgress: 公网出口配置
+- userNotifyConfig: 用户通知投递配置列表（event → channels 映射）
+
+## 用户通知更新说明
+- 只允许修改启动成功（`NotebookStartSuccess`）和启动失败（`NotebookStartFailed`）规则。
+- 传入 `userNotifyConfig` 列表时覆盖全部启动规则，未包含的启动规则不再保留。
+- 创建成功（`NotebookCreateSuccess`）和创建失败（`NotebookCreateFailed`）规则始终保留，不受启动规则更新影响。
+
+**四种更新情形：**
+- 不传 `userNotifyConfig`：不更新用户通知配置。
+- 完整启动列表：传入两个启动事件，覆盖全部启动规则。
+- 只传一个启动事件：仅保留该启动事件的新规则，另一个启动事件的规则不再保留。
+- 传 `[]`：清空全部启动规则，创建成功/失败规则仍保留。
     """
 
     def __init__(self, parameters, header=None, version="v1"):
@@ -54,6 +66,7 @@ class UpdateNotebookParameters(object):
         self.permission = None
         self.ownerUserPin = None
         self.internetEgress = None
+        self.userNotifyConfig = None
 
     def setName(self, name):
         """
@@ -90,4 +103,22 @@ class UpdateNotebookParameters(object):
 - **私有资源池**: 暂不支持公网出口配置
         """
         self.internetEgress = internetEgress
+
+    def setUserNotifyConfig(self, userNotifyConfig):
+        """
+        :param userNotifyConfig: (Optional) 用户通知投递配置列表（event → channels 映射）
+
+## 用户通知更新说明
+- 只允许修改启动成功（`NotebookStartSuccess`）和启动失败（`NotebookStartFailed`）规则。
+- 传入 `userNotifyConfig` 列表时覆盖全部启动规则，未包含的启动规则不再保留。
+- 创建成功（`NotebookCreateSuccess`）和创建失败（`NotebookCreateFailed`）规则始终保留，不受启动规则更新影响。
+
+**四种更新情形：**
+- 不传 `userNotifyConfig`：不更新用户通知配置。
+- 完整启动列表：传入两个启动事件，覆盖全部启动规则。
+- 只传一个启动事件：仅保留该启动事件的新规则，另一个启动事件的规则不再保留。
+- 传 `[]`：清空全部启动规则，创建成功/失败规则仍保留。
+
+        """
+        self.userNotifyConfig = userNotifyConfig
 

@@ -19,7 +19,7 @@
 
 class JpfsParamForJob(object):
 
-    def __init__(self, id=None, mountTargetId=None, sourcePath=None, mountPath=None):
+    def __init__(self, id=None, mountTargetId=None, sourcePath=None, filesetId=None, mountPath=None):
         """
         :param id: (Optional) JPFS 文件系统 ID。
 
@@ -39,10 +39,11 @@ class JpfsParamForJob(object):
 
         :param sourcePath: (Optional) JPFS 源路径，指定要挂载的目录。
 
-**示例：**
-- 根目录：`/`
-- 数据目录：`/data/d1`
-- 模型目录：`/models`
+指定 filesetId 时，此路径相对于该文件集的卷根；未指定 filesetId 时保持原文件系统路径行为。
+路径为 `/` 或未传时挂载对应卷的根目录。
+
+        :param filesetId: (Optional) JPFS 文件集 ID，可选。指定文件集作为卷根，sourcePath 继续指定卷内子路径。
+sourcePath 为 `/` 或未传时挂载文件集根目录；不影响原有子目录或单文件挂载逻辑。
 
         :param mountPath: (Optional) 挂载点配置，指定 JPFS 在容器内的挂载路径。
 
@@ -60,4 +61,5 @@ class JpfsParamForJob(object):
         self.id = id
         self.mountTargetId = mountTargetId
         self.sourcePath = sourcePath
+        self.filesetId = filesetId
         self.mountPath = mountPath

@@ -19,8 +19,10 @@
 
 class JobDefinitionForUpdateJobDefinition(object):
 
-    def __init__(self, name=None, description=None, permission=None, imageVisibility=None, imageId=None, userStartupCommand=None, resource=None, sharedMemory=None, storageSpaces=None, models=None, codes=None, ownerUserPin=None, notifyConfig=None, queuingTimeoutMinutes=None, taskPriority=None):
+    def __init__(self, product=None, name=None, description=None, permission=None, imageVisibility=None, imageId=None, userStartupCommand=None, resource=None, sharedMemory=None, storageSpaces=None, models=None, codes=None, ownerUserPin=None, notifyConfig=None, queuingTimeoutMinutes=None, taskPriority=None):
         """
+        :param product: (Optional) 更新绑定的产品；不支持解绑。
+
         :param name: (Optional) 任务定义的名称。
 
 **命名规则：**
@@ -80,6 +82,7 @@ class JobDefinitionForUpdateJobDefinition(object):
 
         """
 
+        self.product = product
         self.name = name
         self.description = description
         self.permission = permission

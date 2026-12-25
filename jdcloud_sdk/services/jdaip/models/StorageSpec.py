@@ -19,7 +19,7 @@
 
 class StorageSpec(object):
 
-    def __init__(self, storageType, storageId, storagePath, mountPath, readonly=None, storageSource=None, mountTargetId=None, host=None):
+    def __init__(self, storageType, storageId, storagePath, mountPath, readonly=None, storageSource=None, mountTargetId=None, filesetId=None, host=None):
         """
         :param storageType:  存储类型，决定存储后端的类型和访问方式。
 
@@ -103,6 +103,9 @@ class StorageSpec(object):
 - 当JPFS文件系统有多个挂载点时，可通过此字段指定具体的挂载点
 - 用于支持同一JPFS文件系统的多挂载点
 
+        :param filesetId: (Optional) JPFS文件集(fileset)ID，可选。仅当存储类型为`jpfs`时生效；
+其他存储类型传入会被忽略。
+
         :param host: (Optional) 挂载点IP，仅对`storageType=cfs`生效。
 
 ## 使用场景
@@ -120,4 +123,5 @@ class StorageSpec(object):
         self.readonly = readonly
         self.storageSource = storageSource
         self.mountTargetId = mountTargetId
+        self.filesetId = filesetId
         self.host = host

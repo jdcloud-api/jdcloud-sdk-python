@@ -19,8 +19,10 @@
 
 class JobDefinitionForCreateJobDefinition(object):
 
-    def __init__(self, name, permission, imageVisibility, imageId, userStartupCommand, resource, storageSpaces, description=None, sharedMemory=None, models=None, codes=None, buffalo=None, notifyConfig=None, queuingTimeoutMinutes=None, taskPriority=None):
+    def __init__(self, name, permission, imageVisibility, imageId, userStartupCommand, resource, storageSpaces, product=None, description=None, sharedMemory=None, models=None, codes=None, buffalo=None, notifyConfig=None, queuingTimeoutMinutes=None, taskPriority=None):
         """
+        :param product: (Optional) 指定绑定的产品。
+
         :param name:  任务定义的名称。
 
 **命名规则：**
@@ -81,6 +83,7 @@ class JobDefinitionForCreateJobDefinition(object):
 
         """
 
+        self.product = product
         self.name = name
         self.description = description
         self.permission = permission

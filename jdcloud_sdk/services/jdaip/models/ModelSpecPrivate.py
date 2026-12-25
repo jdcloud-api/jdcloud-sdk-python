@@ -19,7 +19,7 @@
 
 class ModelSpecPrivate(object):
 
-    def __init__(self, modelName=None, modelId=None, description=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageId=None, labels=None, basicModelId=None, experimentId=None, experimentRunId=None, sourceType=None, permission=None):
+    def __init__(self, modelName=None, modelId=None, description=None, storageType=None, storageDomain=None, storageBucket=None, storagePath=None, storageId=None, labels=None, basicModelId=None, experimentId=None, experimentRunId=None, sourceType=None, permission=None, filesetId=None):
         """
         :param modelName: (Optional) 模型名称（创建【新模型】生效且必填）。
 命名规则：1~128字符，仅支持中文、大小写字母、数字、英文中划线“-”、英文下划线“_”和点 “.”。
@@ -45,6 +45,7 @@ class ModelSpecPrivate(object):
         :param experimentRunId: (Optional) 训练任务/精调实验等的运行记录id
         :param sourceType: (Optional) 注册来源：finetune精调实验。 默认值user为用户上传。
         :param permission: (Optional) 模型资源归属权限（创建【新模型】生效），支持(public,private)，默认为public。
+        :param filesetId: (Optional) （JPFS）File-Set文件集ID。 存储类型storageType=jpfs 且 挂载对象是Fileset时使用
         """
 
         self.modelName = modelName
@@ -61,3 +62,4 @@ class ModelSpecPrivate(object):
         self.experimentRunId = experimentRunId
         self.sourceType = sourceType
         self.permission = permission
+        self.filesetId = filesetId

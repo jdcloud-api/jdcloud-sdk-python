@@ -19,14 +19,14 @@
 
 class QueuePool(object):
 
-    def __init__(self, cluster=None, poolId=None, poolName=None, description=None, poolType=None, category=None, poolAzs=None, zoneType=None, hpcClusterName=None):
+    def __init__(self, cluster=None, poolId=None, poolName=None, description=None, poolType=None, categories=None, poolAzs=None, zoneType=None, hpcClusterName=None):
         """
         :param cluster: (Optional) 资源池所属集群详情。
         :param poolId: (Optional) 资源池ID。
         :param poolName: (Optional) 资源池名称。
         :param description: (Optional) 资源池描述。
         :param poolType: (Optional) 资源池类型。`public` 为公共资源池，`exclusive` 为专享公共池。
-        :param category: (Optional) 资源池规格类型。
+        :param categories: (Optional) 资源池包含的规格类型，按字典序排列。
         :param poolAzs: (Optional) 资源池物理可用区列表。
         :param zoneType: (Optional) `center_random` 或 `edge`。
         :param hpcClusterName: (Optional) HPC物理集群名称。
@@ -37,7 +37,7 @@ class QueuePool(object):
         self.poolName = poolName
         self.description = description
         self.poolType = poolType
-        self.category = category
+        self.categories = categories
         self.poolAzs = poolAzs
         self.zoneType = zoneType
         self.hpcClusterName = hpcClusterName

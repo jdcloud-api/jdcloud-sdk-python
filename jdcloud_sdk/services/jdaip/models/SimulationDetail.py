@@ -19,7 +19,7 @@
 
 class SimulationDetail(object):
 
-    def __init__(self, pin=None, createUser=None, createUserPin=None, ownerUser=None, ownerUserPin=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, simulationId=None, name=None, description=None, permission=None, taskPriority=None, taskId=None, state=None, resourceState=None, workspaceId=None, workspaceName=None, reason=None, runningTime=None, terminalUrl=None, imageInfo=None, workloadInfo=None, logCollect=None, nodeAffinities=None, lb=None, storages=None, datasets=None):
+    def __init__(self, pin=None, createUser=None, createUserPin=None, ownerUser=None, ownerUserPin=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, simulationId=None, name=None, description=None, permission=None, taskPriority=None, taskId=None, state=None, resourceState=None, workspaceId=None, workspaceName=None, reason=None, runningTime=None, terminalUrl=None, imageInfo=None, workloadInfo=None, logCollect=None, nodeAffinities=None, lb=None, storages=None, datasets=None, product=None):
         """
         :param pin: (Optional) 主帐号。
         :param createUser: (Optional) 创建人用户名。
@@ -59,6 +59,7 @@ class SimulationDetail(object):
         :param lb: (Optional) 公网访问配置。
         :param storages: (Optional) 存储配置。
         :param datasets: (Optional) 数据集配置。
+        :param product: (Optional) 仿真资源关联的产品，未绑定时为空。
         """
 
         self.pin = pin
@@ -90,3 +91,4 @@ class SimulationDetail(object):
         self.lb = lb
         self.storages = storages
         self.datasets = datasets
+        self.product = product

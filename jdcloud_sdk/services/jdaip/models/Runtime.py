@@ -19,8 +19,12 @@
 
 class Runtime(object):
 
-    def __init__(self, command, env=None, imageUrl=None, registryUser=None, registryPass=None, fileContent=None, filePath=None, healthChecks=None, privilege=None, fuse=None, port=None, vpcInfo=None, vpcProto=None, vpcAccess=None, timeout=None, localStorage=None, affinity=None, sessionPersistentEnabled=None, enableEngineMetrics=None, internetEgress=None, gracefulShutdown=None, customServices=None):
+    def __init__(self, command, idleResourceEnabled=None, tidalResourceEnabled=None, env=None, imageUrl=None, registryUser=None, registryPass=None, fileContent=None, filePath=None, healthChecks=None, privilege=None, fuse=None, port=None, vpcInfo=None, vpcProto=None, vpcAccess=None, timeout=None, localStorage=None, affinity=None, sessionPersistentEnabled=None, enableEngineMetrics=None, internetEgress=None, gracefulShutdown=None, warmup=None, customServices=None):
         """
+        :param idleResourceEnabled: (Optional) 是否开启当前推理服务版本的闲时资源策略，创建时未传或 false 表示关闭，历史版本未配置时按 false 处理。
+
+        :param tidalResourceEnabled: (Optional) 是否允许当前推理服务版本使用潮汐资源，创建时未传或 false 表示关闭，历史版本未配置时按 false 处理。
+
         :param command:  命令行及参数 （如：python3 start.py --port 8080  或者 python3 start.py --port=8080)
         :param env: (Optional) 环境变量（如：MODEL_PATH=/mnt/models)
         :param imageUrl: (Optional) 完整镜像地址 （如：docker.io/nginx:latest)
@@ -42,9 +46,12 @@ class Runtime(object):
         :param enableEngineMetrics: (Optional) 是否开启引擎指标采集，当前仅vLLM和SGlang支持
         :param internetEgress: (Optional) 公网出口配置；不传表示关闭公网出口。
         :param gracefulShutdown: (Optional) 优雅退出配置，仅支持普通单机推理
+        :param warmup: (Optional) 当前推理服务版本的模型预热配置
         :param customServices: (Optional) 自定义服务端口列表
         """
 
+        self.idleResourceEnabled = idleResourceEnabled
+        self.tidalResourceEnabled = tidalResourceEnabled
         self.command = command
         self.env = env
         self.imageUrl = imageUrl
@@ -66,4 +73,5 @@ class Runtime(object):
         self.enableEngineMetrics = enableEngineMetrics
         self.internetEgress = internetEgress
         self.gracefulShutdown = gracefulShutdown
+        self.warmup = warmup
         self.customServices = customServices

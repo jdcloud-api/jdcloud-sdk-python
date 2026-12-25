@@ -19,11 +19,13 @@
 
 class UpdateInferenceServiceSpec(object):
 
-    def __init__(self, permission=None, ownerUserPin=None):
+    def __init__(self, permission=None, ownerUserPin=None, svcDescription=None):
         """
         :param permission: (Optional) 推理服务的可见性，public：工作空间内公开，private：所有者和管理员可见。
         :param ownerUserPin: (Optional) 推理服务所有者pin。
+        :param svcDescription: (Optional) 服务描述；不传时保持原值，传空字符串时清空描述。
         """
 
         self.permission = permission
         self.ownerUserPin = ownerUserPin
+        self.svcDescription = svcDescription

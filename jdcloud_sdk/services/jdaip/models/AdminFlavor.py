@@ -19,7 +19,7 @@
 
 class AdminFlavor(object):
 
-    def __init__(self, flavorId=None, category=None, cpu=None, memoryMb=None, gpu=None, gpuMemoryGb=None, gpuDeviceName=None, rdma=None, gray=None, online=None, allowInternet=None, schedulerLabels=None, grayPins=None):
+    def __init__(self, flavorId=None, category=None, cpu=None, memoryMb=None, gpu=None, gpuMemoryGb=None, storageGb=None, gpuDeviceName=None, rdma=None, gray=None, online=None, allowInternet=None, enablePrivileged=None, schedulerLabels=None, grayPins=None, billingName=None, resourcePackName=None, resourcePackFlavor=None, normBilling=None, deductBilling=None):
         """
         :param flavorId: (Optional) 规格ID。
         :param category: (Optional) 规格类型。
@@ -27,13 +27,20 @@ class AdminFlavor(object):
         :param memoryMb: (Optional) 内存大小，单位MB。
         :param gpu: (Optional) GPU卡数。
         :param gpuMemoryGb: (Optional) 单卡显存大小，单位GB。
+        :param storageGb: (Optional) 存储大小GB。
         :param gpuDeviceName: (Optional) GPU设备名。
         :param rdma: (Optional) 是否支持RDMA。
         :param gray: (Optional) 是否为灰度规格。
         :param online: (Optional) 是否上架。
         :param allowInternet: (Optional) 是否允许公网访问。
+        :param enablePrivileged: (Optional) 是否允许开启容器特权。
         :param schedulerLabels: (Optional) 调度标签列表。
         :param grayPins: (Optional) 灰度可见pin列表。
+        :param billingName: (Optional) 计费名称（计费维度）。未配置为空串。
+        :param resourcePackName: (Optional) 资源包名称，来自关联的计费项配置。未配置为空串。
+        :param resourcePackFlavor: (Optional) 资源包规格标识，规格与计费项通过该标识关联。未配置为空串。
+        :param normBilling: (Optional) 标准计费项列表，无关联计费项时为 null。
+        :param deductBilling: (Optional) 抵扣计费项列表，无关联计费项时为 null。
         """
 
         self.flavorId = flavorId
@@ -42,10 +49,17 @@ class AdminFlavor(object):
         self.memoryMb = memoryMb
         self.gpu = gpu
         self.gpuMemoryGb = gpuMemoryGb
+        self.storageGb = storageGb
         self.gpuDeviceName = gpuDeviceName
         self.rdma = rdma
         self.gray = gray
         self.online = online
         self.allowInternet = allowInternet
+        self.enablePrivileged = enablePrivileged
         self.schedulerLabels = schedulerLabels
         self.grayPins = grayPins
+        self.billingName = billingName
+        self.resourcePackName = resourcePackName
+        self.resourcePackFlavor = resourcePackFlavor
+        self.normBilling = normBilling
+        self.deductBilling = deductBilling

@@ -21,7 +21,7 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 
 class DeleteInferenceScaleRequest(JDCloudRequest):
     """
-    删除指定推理服务的自动扩缩容规则，停止自动扩缩容功能
+    删除指定推理服务的自动扩缩容规则，停止自动扩缩容功能，并同步关闭潮汐资源预留
     """
 
     def __init__(self, parameters, header=None, version="v1"):

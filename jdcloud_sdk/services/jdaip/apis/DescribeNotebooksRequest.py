@@ -87,6 +87,7 @@ class DescribeNotebooksParameters(object):
 `createUserPin`: 创建人pin，精确匹配，支持多个。
 `appType`: 应用类型，精确匹配，支持单个。
 `queue`: 队列ID，精确匹配，支持单个。
+`queueType`: 队列类型，精确匹配，支持多个，可选(private,public,exclusive,security,sec-vm)。
 `permission`: 权限，精确匹配，支持单个，可选(public,private)。
 `ownerUser`: 所有者名称，模糊匹配，支持单个。
 `ownerUserPin`: 所有者pin，精确匹配，支持多个。

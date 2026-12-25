@@ -19,7 +19,7 @@
 
 class WorkloadItem(object):
 
-    def __init__(self, clusterId=None, namespace=None, name=None, uid=None, nodeGroup=None, nodeGroupName=None, nodeName=None, nodeIp=None, nodeId=None, pin=None, creator=None, status=None, taskId=None, taskName=None, taskType=None, workspaceId=None, workspaceName=None, queueId=None, queueName=None, gpuMap=None, cpuLimitMillicore=None, memoryLimitBytes=None, ratioLimit=None, gpuMemoryLimit=None, creationTimestamp=None, deletionTimestamp=None, regionId=None):
+    def __init__(self, clusterId=None, namespace=None, name=None, uid=None, nodeGroup=None, nodeGroupName=None, nodeName=None, nodeIp=None, nodeId=None, pin=None, tenant_pin=None, canMigrate=None, creator=None, status=None, taskId=None, taskName=None, taskType=None, workspaceId=None, workspaceName=None, queueId=None, queueName=None, gpuMap=None, cpuLimitMillicore=None, memoryLimitBytes=None, ratioLimit=None, gpuMemoryLimit=None, creationTimestamp=None, deletionTimestamp=None, regionId=None):
         """
         :param clusterId: (Optional) 集群ID
         :param namespace: (Optional) 命名空间
@@ -31,6 +31,8 @@ class WorkloadItem(object):
         :param nodeIp: (Optional) 节点IP
         :param nodeId: (Optional) 节点ID
         :param pin: (Optional) pin
+        :param tenant_pin: (Optional) 实例所用节点池的租户Pin
+        :param canMigrate: (Optional) 当前用户是否可迁移该实例，实例pin与当前请求用户Pin相同时为true，否则为false
         :param creator: (Optional) 创建者
         :param status: (Optional) 实例状态
         :param taskId: (Optional) 任务ID
@@ -60,6 +62,8 @@ class WorkloadItem(object):
         self.nodeIp = nodeIp
         self.nodeId = nodeId
         self.pin = pin
+        self.tenant_pin = tenant_pin
+        self.canMigrate = canMigrate
         self.creator = creator
         self.status = status
         self.taskId = taskId

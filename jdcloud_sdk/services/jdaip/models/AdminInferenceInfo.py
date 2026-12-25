@@ -19,7 +19,7 @@
 
 class AdminInferenceInfo(object):
 
-    def __init__(self, inferenceId=None, name=None, serviceId=None, serviceName=None, appType=None, state=None, createUser=None, createUserPin=None, createTime=None, taskPriority=None, workspaceId=None, workspaceName=None, userTags=None, resourceGroupInfo=None):
+    def __init__(self, inferenceId=None, name=None, serviceId=None, serviceName=None, appType=None, state=None, createUser=None, createUserPin=None, createTime=None, taskPriority=None, workspaceId=None, workspaceName=None, userTags=None, resourceGroupInfo=None, ownerUser=None, ownerUserPin=None, product=None):
         """
         :param inferenceId: (Optional) 推理服务实例ID
         :param name: (Optional) 推理服务实例名称，带有版本号
@@ -50,6 +50,9 @@ class AdminInferenceInfo(object):
         :param workspaceName: (Optional) 推理服务所属工作空间名称
         :param userTags: (Optional) 用户标签
         :param resourceGroupInfo: (Optional) 资源组信息
+        :param ownerUser: (Optional) 服务所有者展示名称
+        :param ownerUserPin: (Optional) 服务所有者PIN
+        :param product: (Optional) 推理服务当前关联的产品，同一服务的所有版本共享。未关联产品时不返回该字段。
         """
 
         self.inferenceId = inferenceId
@@ -66,3 +69,6 @@ class AdminInferenceInfo(object):
         self.workspaceName = workspaceName
         self.userTags = userTags
         self.resourceGroupInfo = resourceGroupInfo
+        self.ownerUser = ownerUser
+        self.ownerUserPin = ownerUserPin
+        self.product = product

@@ -19,7 +19,7 @@
 
 class RoleResourceInfoForJob(object):
 
-    def __init__(self, name=None, count=None, flavorId=None, flavorInfo=None, gpuDeviceModel=None, vcudaCore=None, cpuMilli=None, memoryMiB=None, logicAzCode=None, hpcClusterName=None):
+    def __init__(self, name=None, count=None, flavorId=None, flavorInfo=None, gpuDeviceModel=None, vcudaCore=None, cpuMilli=None, memoryMiB=None, logicAzCode=None, hpcClusterName=None, privileged=None):
         """
         :param name: (Optional) 角色名称，决定节点在分布式训练中的职责。
 
@@ -73,6 +73,8 @@ class RoleResourceInfoForJob(object):
 
 **说明：** 仅异构(HPC)规格需要且必填，如 `A1`、`C1`
 
+        :param privileged: (Optional) 该角色容器特权的最终生效值（只读，创建时传入无效）。公共池/共享池由该角色规格的特权标记与集群范围裁定。
+**专属资源池：**与任务级 `privileged` 一致。
         """
 
         self.name = name
@@ -85,3 +87,4 @@ class RoleResourceInfoForJob(object):
         self.memoryMiB = memoryMiB
         self.logicAzCode = logicAzCode
         self.hpcClusterName = hpcClusterName
+        self.privileged = privileged

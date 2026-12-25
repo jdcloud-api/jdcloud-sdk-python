@@ -33,6 +33,7 @@ class DescribeNotebookRequest(JDCloudRequest):
 - 计费信息: 公共资源池的计费详情(私有资源池无计费信息)
 - 关机策略: 自动关机策略配置
 - 环境变量: 用户配置的环境变量列表
+- 用户通知: `result.notebook.userNotifyConfig` 返回用户通知投递配置列表（event → channels 映射），支持 `NotebookCreateSuccess`（创建成功）、`NotebookCreateFailed`（创建失败）、`NotebookStartSuccess`（启动成功）、`NotebookStartFailed`（启动失败），渠道当前仅支持 `sms`（短信通知）。
 
     """
 

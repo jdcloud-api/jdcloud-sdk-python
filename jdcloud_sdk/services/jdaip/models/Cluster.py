@@ -19,8 +19,9 @@
 
 class Cluster(object):
 
-    def __init__(self, id=None, name=None, status=None, msg=None, region=None, vpc=None, vpcName=None, zones=None, podNets=None, serviceCIDR=None, serviceLB=None, managerCIDR=None, provider=None):
+    def __init__(self, cluster_version=None, id=None, name=None, status=None, msg=None, region=None, vpc=None, vpcName=None, zones=None, podNets=None, serviceCIDR=None, serviceLB=None, managerCIDR=None, provider=None):
         """
+        :param cluster_version: (Optional) Kubernetes集群版本。
         :param id: (Optional) 集群ID
         :param name: (Optional) 集群名称
         :param status: (Optional) 状态，creating:创建中；init:初始化；ready:成功；fail:错误
@@ -36,6 +37,7 @@ class Cluster(object):
         :param provider: (Optional) k8s集群提供平台，cos/jke
         """
 
+        self.cluster_version = cluster_version
         self.id = id
         self.name = name
         self.status = status

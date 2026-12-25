@@ -46,7 +46,7 @@ class ModelSpec(object):
 - 支持多版本模型
 - 版本格式: v1, v2, v3
 
-        :param modelUrl:  模型地址，模型的实际存储路径。
+        :param modelUrl:  **已废弃：** 模型地址。仅`storageType=hostpath`时需传，其余类型由模型版本接口返回覆盖，传入值被忽略。
 
 ## 各类型地址格式
 - cfs: `10.0.23.45:/dir-path` 或 `/dir-path`

@@ -19,7 +19,7 @@
 
 class SimulationInfo(object):
 
-    def __init__(self, pin=None, createUser=None, createUserPin=None, ownerUser=None, ownerUserPin=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, simulationId=None, name=None, description=None, permission=None, taskPriority=None, taskId=None, state=None, resourceState=None, workspaceId=None, workspaceName=None, reason=None, runningTime=None, imageInfo=None, workloadInfo=None):
+    def __init__(self, pin=None, createUser=None, createUserPin=None, ownerUser=None, ownerUserPin=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, simulationId=None, name=None, description=None, permission=None, taskPriority=None, taskId=None, state=None, resourceState=None, workspaceId=None, workspaceName=None, reason=None, runningTime=None, imageInfo=None, workloadInfo=None, product=None):
         """
         :param pin: (Optional) 主帐号。
         :param createUser: (Optional) 创建人用户名。
@@ -53,6 +53,7 @@ class SimulationInfo(object):
         :param runningTime: (Optional) 开始运行时间，如(2023-06-01 12:22:56)。
         :param imageInfo: (Optional) 镜像信息。
         :param workloadInfo: (Optional) 工作负载资源配置。
+        :param product: (Optional) 仿真资源关联的产品，未绑定时为空。
         """
 
         self.pin = pin
@@ -78,3 +79,4 @@ class SimulationInfo(object):
         self.runningTime = runningTime
         self.imageInfo = imageInfo
         self.workloadInfo = workloadInfo
+        self.product = product

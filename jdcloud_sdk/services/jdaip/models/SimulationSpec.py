@@ -19,7 +19,7 @@
 
 class SimulationSpec(object):
 
-    def __init__(self, name, imageSpec, workloadSpec, storages, description=None, permission=None, taskPriority=None, datasets=None, lbSpec=None, nodeAffinities=None):
+    def __init__(self, name, imageSpec, workloadSpec, storages, description=None, permission=None, taskPriority=None, datasets=None, lbSpec=None, nodeAffinities=None, product=None):
         """
         :param name:  名称。1~32字符，可以包含中文、数字、大小写字母、英文下划线"_"、中划线"-"或点"。
 
@@ -38,6 +38,13 @@ class SimulationSpec(object):
 
         :param nodeAffinities: (Optional) 创建资源时的节点亲和性配置，支持配置多个，每个元素之间是或者的关系。
 
+        :param product: (Optional) 仿真资源关联的产品，可选。
+
+**约束：**
+- 传入时仅 productId 必填，productName、bgbu 为可选项且以产品门户返回值为准
+- 仅内部账号支持绑定产品
+- 产品名称和所属BG/BU以产品门户返回的规范值为准
+
         """
 
         self.name = name
@@ -50,3 +57,4 @@ class SimulationSpec(object):
         self.datasets = datasets
         self.lbSpec = lbSpec
         self.nodeAffinities = nodeAffinities
+        self.product = product

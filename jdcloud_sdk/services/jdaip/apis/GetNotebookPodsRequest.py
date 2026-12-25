@@ -29,6 +29,8 @@ class GetNotebookPodsRequest(JDCloudRequest):
 - 容器数量和就绪容器数量
 - 重启次数
 - 状态异常时的原因和描述
+- 节点IP(公共池/专享池返回空)
+- 创建时间
 
     """
 

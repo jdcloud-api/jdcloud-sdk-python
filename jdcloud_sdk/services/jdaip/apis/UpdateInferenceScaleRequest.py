@@ -22,7 +22,12 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 class UpdateInferenceScaleRequest(JDCloudRequest):
     """
     更新指定推理服务的自动扩缩容规则配置。请求体与创建接口相同，支持 basic / advanced 模式切换；
-advanced 使用 metrics 双阈值，basic 使用 *Threshold 扁平阈值
+advanced 使用 metrics 双阈值，basic 使用 *Threshold 扁平阈值。
+scaleType=auto 时必须传入 autoScale，省略 mode 时由推理服务按 basic 处理。cron 或 none 时可省略 autoScale。
+resourceReservation 与 autoScale、cronScale 平级，仅支持普通 Deployment 和 LWS，PD 不支持。
+开启预留必须同时提交有效的指标或定时策略；定时模式至少需要一条有效规则。
+省略整个预留对象时保留已有配置；传入对象但省略 expirationHours 时采用默认24小时，取值为1～720的整数。
+resourceReservation.enabled=false 表示关闭预留；scaleType=none 时同步关闭预留，不能显式传入 enabled=true。
 
     """
 

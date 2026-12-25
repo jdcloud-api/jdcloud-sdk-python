@@ -48,9 +48,16 @@ class DescribeProfilingTaskParameters(object):
         self.workspaceId = workspaceId
         self.jobId = jobId
         self.profilingId = profilingId
+        self.needPage = None
         self.pageNumber = None
         self.pageSize = None
         self.filters = None
+
+    def setNeedPage(self, needPage):
+        """
+        :param needPage: (Optional) 是否对实例列表分页；不传或为false时返回全部实例，`pageNumber`、`pageSize` 不生效。
+        """
+        self.needPage = needPage
 
     def setPageNumber(self, pageNumber):
         """
@@ -70,6 +77,8 @@ class DescribeProfilingTaskParameters(object):
 `instanceName`: 实例名称，模糊匹配，支持单个。
 `nodeName`: 所属节点名称，模糊匹配，支持单个。
 `collectStatus`: 采集状态，精确匹配，支持多个，可选(pending/collecting/success/failed)。
+`ip`: 实例 IP（Pod IP），精确匹配，支持单个；格式非法直接报 INVALID_ARGUMENT。
+`nodeIp`: 节点 IP，精确匹配，支持单个；格式非法直接报 INVALID_ARGUMENT。
 
         """
         self.filters = filters

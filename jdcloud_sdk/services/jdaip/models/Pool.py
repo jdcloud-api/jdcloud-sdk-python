@@ -19,15 +19,16 @@
 
 class Pool(object):
 
-    def __init__(self, clusterId=None, clusterType=None, poolId=None, poolName=None, description=None, poolType=None, category=None, poolAzs=None, zoneType=None, hpcClusterName=None):
+    def __init__(self, clusterId=None, clusterType=None, pin=None, poolId=None, poolName=None, description=None, poolType=None, categories=None, poolAzs=None, zoneType=None, hpcClusterName=None):
         """
         :param clusterId: (Optional) 所属集群ID。
         :param clusterType: (Optional) 集群所属范围。
+        :param pin: (Optional) 所属集群的用户 pin。
         :param poolId: (Optional) 资源池ID。
         :param poolName: (Optional) 资源池名称。
         :param description: (Optional) 描述信息。
         :param poolType: (Optional) 资源池类型。`public` 为公共资源池，`exclusive` 为专享公共池。
-        :param category: (Optional) 资源池规格类型。
+        :param categories: (Optional) 资源池包含的规格类型，按字典序排列。
         :param poolAzs: (Optional) 资源池物理可用区列表。
         :param zoneType: (Optional) `center_random` 或 `edge`。
         :param hpcClusterName: (Optional) HPC物理集群名称。
@@ -35,11 +36,12 @@ class Pool(object):
 
         self.clusterId = clusterId
         self.clusterType = clusterType
+        self.pin = pin
         self.poolId = poolId
         self.poolName = poolName
         self.description = description
         self.poolType = poolType
-        self.category = category
+        self.categories = categories
         self.poolAzs = poolAzs
         self.zoneType = zoneType
         self.hpcClusterName = hpcClusterName

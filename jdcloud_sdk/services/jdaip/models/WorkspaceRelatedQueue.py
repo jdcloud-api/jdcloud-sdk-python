@@ -31,6 +31,7 @@ class WorkspaceRelatedQueue(object):
 - finetune:精调实验
 - simulation:仿真任务
 - offlineTask:离线任务
+- offlineInference:离线推理
 
         :param allMemberSupported: (Optional) true所有成员可用,默认true
         :param queueMemberPins: (Optional) 队列可用成员，子账号pin，allUserSupported=false生效

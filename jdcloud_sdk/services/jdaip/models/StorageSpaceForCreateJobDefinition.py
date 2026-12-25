@@ -19,7 +19,7 @@
 
 class StorageSpaceForCreateJobDefinition(object):
 
-    def __init__(self, storageType, sourcePath, mountPath, readonly=None, oss=None, cfs=None, jpfs=None):
+    def __init__(self, storageType, mountPath, readonly=None, sourcePath=None, oss=None, cfs=None, jpfs=None):
         """
         :param storageType:  存储类型，决定数据来源和存储方式。
 
@@ -30,12 +30,13 @@ class StorageSpaceForCreateJobDefinition(object):
 
         :param readonly: (Optional) 是否以只读模式挂载存储。
 
-        :param sourcePath:  源路径，指定要挂载的源目录。
+        :param sourcePath: (Optional) 源路径，指定要挂载的源目录。
 
-**示例：需要是相对路径开头：**
-- `data/d1`
+当使用 JPFS 时：`jpfs.filesetId` 非空时文件集作为卷根，本字段仍用于文件集根内的子目录挂载。
+允许同时传入 `sourcePath` 和 `filesetId`，两者分别选择子目录和卷根。
+未传 fileset 或传空字符串时保持原路径逻辑；空路径及 `/` 保持原根挂载行为。
 
-        :param mountPath:  挂载点配置，指定 OSS 在容器内的挂载路径。
+        :param mountPath:  挂载点配置，指定存储在容器内的挂载路径。
 
 **建议：** 挂载到 `/mnt/` 开头的路径下
 

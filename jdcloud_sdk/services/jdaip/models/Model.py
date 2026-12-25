@@ -19,20 +19,35 @@
 
 class Model(object):
 
-    def __init__(self, modelName, modelPath, modelType=None, modelId=None, source=None, storageType=None, modelVersion=None, mountPath=None, mountTargetId=None, readOnly=None):
+    def __init__(self, modelName, modelType=None, modelId=None, source=None, storageType=None, modelPath=None, filesetId=None, modelVersion=None, mountPath=None, mountTargetId=None, readOnly=None, modelMemoryAccel=None, modelMemoryAccelCacheGi=None):
         """
         :param modelType: (Optional) 模型类型
-        :param modelId: (Optional) 模型ID
+        :param modelId: (Optional) 模型ID；`filesetId` 非空时必填
         :param modelName:  模型名字 （如: llama3)
-        :param source: (Optional) 模型来源，公共的(public), 还是私有的(private)
-        :param storageType: (Optional) 存储类型，oss or cfs
-        :param modelPath:  模型存储路径 （如：oss://bucket-global/models/deepseek.r1)
-        :param modelVersion: (Optional) 模型版本
+        :param source: (Optional) 模型来源，公共模型为 `public`，私有模型为 `self`；`filesetId` 非空时仅允许省略或 `self`
+        :param storageType: (Optional) 存储类型，取值范围为 `oss`、`cfs` 或 `jpfs`；`filesetId` 仅支持 `jpfs`
+        :param modelPath: (Optional) 模型存储路径（如：oss://bucket-global/models/deepseek.r1）。
+`filesetId` 为空时必填；`filesetId` 非空时可省略，传入时服务端以模型版本反查到的存储信息为准。
+
+        :param filesetId: (Optional) JPFS 文件集 ID，可选。非空时要求 `storageType=jpfs`、`modelId` 和 `modelVersion` 必填，且 `source` 仅允许省略或 `self`。
+服务端会反查模型版本并校验 fileset 归属，存储挂载信息以反查结果为准。
+
+        :param modelVersion: (Optional) 模型版本；`filesetId` 非空时必填
         :param mountPath: (Optional) 模型挂载路径（如：/mnt/models/
         :param mountTargetId: (Optional) 用户指定的cfs或者jpfs挂载点
-        :param readOnly: (Optional) 是否只读挂载模型，仅当 `source=self` 且 `storageType=oss` 时生效，默认 `false`。
-开启后容器内对模型挂载路径的写操作将被拒绝（K8s 原生 volumeMount.readOnly），可防止业务进程误写覆盖 OSS 上的模型文件。
-公共模型、本地模型（hostpath）、私有 CFS/JPFS 模型本字段忽略。
+        :param readOnly: (Optional) 是否只读挂载模型，默认 `false`。
+`source=self` 时支持 `storageType=oss`、`cfs`、`jpfs`（UFS）只读挂载。
+`source=public` 的模型固定只读挂载，本字段传入值不生效。
+开启后容器内对模型挂载路径的写操作将被拒绝（K8s 原生 volumeMount.readOnly），可防止业务进程误写覆盖存储上的模型文件。
+本地模型（hostpath）忽略本字段。
+
+        :param modelMemoryAccel: (Optional) OSS 模型内存加速开关，三态：`true` 开启、`false` 关闭、缺省/`null` 未配置（按关闭处理）。
+同一推理服务最多允许一个模型开启；开启时该模型必须是 OSS。
+创建、更新、查询、滚动更新均随 `models` 传递与持久化。
+
+        :param modelMemoryAccelCacheGi: (Optional) 模型内存加速缓存总量，单位 Gi，跟模型走。
+当 `modelMemoryAccel=true` 时必填，至少 20，且不得超过推理 Pod 的 memory limit（Mi/1024）。
+未开启加速时不要求填写。PD 场景下 prefill/decode 共用开启加速模型上的该值。
 
         """
 
@@ -42,7 +57,10 @@ class Model(object):
         self.source = source
         self.storageType = storageType
         self.modelPath = modelPath
+        self.filesetId = filesetId
         self.modelVersion = modelVersion
         self.mountPath = mountPath
         self.mountTargetId = mountTargetId
         self.readOnly = readOnly
+        self.modelMemoryAccel = modelMemoryAccel
+        self.modelMemoryAccelCacheGi = modelMemoryAccelCacheGi

@@ -19,7 +19,7 @@
 
 class ExternalQueue(object):
 
-    def __init__(self, accessRelation=None, id=None, name=None, nodePoolId=None, nodePoolInfo=None, namespace=None, gpuQuotas=None, cpuQuota=None, status=None, msg=None, enable=None, priority=None, taskPriority=None, taskPreempt=None, createTime=None, desc=None, queueType=None, realTimeResourceStatistics=None):
+    def __init__(self, accessRelation=None, id=None, name=None, nodePoolId=None, nodePoolInfo=None, namespace=None, gpuQuotas=None, cpuQuota=None, status=None, msg=None, enable=None, priority=None, dequeueStrategy=None, idleResourceSharingMode=None, dynamicDeserved=None, taskPriority=None, taskPreempt=None, createTime=None, desc=None, queueType=None, realTimeResourceStatistics=None):
         """
         :param accessRelation: (Optional) 仅用于响应，创建和更新请求不应传入。owned表示拥有，managed表示管理，shared表示被授权共享；不代表写操作权限。共享响应仅返回基础信息，私有字段不返回。
         :param id: (Optional) 资源队列ID
@@ -41,6 +41,9 @@ class ExternalQueue(object):
         :param msg: (Optional) 错误信息
         :param enable: (Optional) 是否启用
         :param priority: (Optional) 是否高优
+        :param dequeueStrategy: (Optional) 队列出队策略，traverse 表示遍历，fifo 表示先进先出
+        :param idleResourceSharingMode: (Optional) 闲时资源共享模式，strict 表示严格模式，elastic 表示弹性模式
+        :param dynamicDeserved: (Optional) 是否开启动态 Deserved，仅公共池下的资源队列使用；开启后队列应得额度随队列内普通任务的资源申请量动态调整，不低于配置的应得额度，且不超过队列最大额度
         :param taskPriority: (Optional) 是否开启任务优先级
         :param taskPreempt: (Optional) 是否开启任务抢占
         :param createTime: (Optional) 创建时间，秒
@@ -61,6 +64,9 @@ class ExternalQueue(object):
         self.msg = msg
         self.enable = enable
         self.priority = priority
+        self.dequeueStrategy = dequeueStrategy
+        self.idleResourceSharingMode = idleResourceSharingMode
+        self.dynamicDeserved = dynamicDeserved
         self.taskPriority = taskPriority
         self.taskPreempt = taskPreempt
         self.createTime = createTime

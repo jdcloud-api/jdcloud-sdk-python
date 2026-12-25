@@ -19,8 +19,21 @@
 
 class Queue(object):
 
-    def __init__(self, accessRelation=None, id=None, name=None, nodePoolId=None, nodePoolInfo=None, namespace=None, gpuQuotas=None, cpuQuota=None, status=None, msg=None, enable=None, priority=None, taskPriority=None, taskPreempt=None, createTime=None, desc=None, queueType=None, billingMode=None, userTags=None, resourceGroupId=None, resourceGroupName=None):
+    def __init__(self, specType=None, az=None, hpcCluster=None, hpcClusterName=None, parentQueueId=None, rootQueueId=None, level=None, isRoot=None, isLeaf=None, hasChildren=None, hasWorkspaceBinding=None, hasActiveTasks=None, children=None, accessRelation=None, id=None, name=None, nodePoolId=None, nodePoolInfo=None, namespace=None, gpuQuotas=None, disableNormal=None, cpuQuota=None, status=None, msg=None, enable=None, priority=None, dequeueStrategy=None, idleResourceSharingMode=None, dynamicDeserved=None, taskPriority=None, taskPreempt=None, createTime=None, desc=None, queueType=None, billingMode=None, userTags=None, resourceGroupId=None, resourceGroupName=None):
         """
+        :param specType: (Optional) 规格类型，hpc表示GPU异构，vm表示GPU云主机；创建公共池队列必填，更新时不可改变
+        :param az: (Optional) 可用区编码。创建公共池根队列时必填；创建子队列时可省略并继承父级，显式传入须与父级一致。普通、安全队列可省略。详情和列表返回保存值，历史未设置时省略；更新接口不支持修改。
+        :param hpcCluster: (Optional) HPC公共队列绑定的物理集群ID。
+        :param hpcClusterName: (Optional) 物理集群名称。
+        :param parentQueueId: (Optional) 公共池直接父队列ID；创建根时省略，创建子队列时指定，不支持空字符串；更新不可换父；根或仅获共享的叶子响应省略
+        :param rootQueueId: (Optional) 仅响应，所属根队列ID；仅获共享的叶子不返回
+        :param level: (Optional) 仅响应，节点在原树中的层级，从 1 开始。平铺列表、按 ID 或按父级查询均保留原层级。
+        :param isRoot: (Optional) 仅响应，是否为公共池根；仅获共享的叶子不暴露根身份
+        :param isLeaf: (Optional) 仅响应，是否为叶子，即不存在未删除的子队列；只有叶子可投递任务
+        :param hasChildren: (Optional) 仅响应，是否存在未删除的直接子队列；仅获共享的叶子不暴露树结构
+        :param hasWorkspaceBinding: (Optional) 仅在 /queue:list 的公共池队列中返回。true 表示当前队列已绑定工作空间，false 表示确认未绑定。查询失败或无权确认时省略。
+        :param hasActiveTasks: (Optional) 仅在 /queue:list 的公共池队列中返回。true 表示当前队列有当前或排队任务，false 表示确认没有这两类任务。已确认绑定工作空间或任务查询失败时省略。
+        :param children: (Optional) 仅响应，子队列数组。树状列表展开可见子树，叶子和独立队列返回空数组。平铺列表的每条记录均返回空数组。
         :param accessRelation: (Optional) 仅用于响应，创建和更新请求不应传入。owned表示拥有，managed表示管理，shared表示被授权共享；不代表写操作权限。共享响应仅返回基础信息，私有字段不返回。
         :param id: (Optional) 资源队列ID
         :param name: (Optional) 资源队列名称
@@ -28,7 +41,8 @@ class Queue(object):
         :param nodePoolInfo: (Optional) 节点池相关信息
         :param namespace: (Optional) 队列下任务的命名空间
         :param gpuQuotas: (Optional) GPU资源配额信息
-        :param cpuQuota: (Optional) CPU资源配额信息
+        :param disableNormal: (Optional) 是否禁用常规配额（CPU 和内存）。创建和更新配额时为可选参数，仅作用于本次请求；true 优先于 cpuQuota。查询时始终返回，true 表示当前未配置常规配额。
+        :param cpuQuota: (Optional) CPU 和内存的常规配额。查询时仅在 disableNormal 为 false 时返回。
         :param status: (Optional) 队列状态，
 - 1 创建中
 - 2 创建失败
@@ -41,11 +55,14 @@ class Queue(object):
         :param msg: (Optional) 错误信息
         :param enable: (Optional) 是否启用
         :param priority: (Optional) 是否高优
+        :param dequeueStrategy: (Optional) 队列出队策略，traverse 表示遍历，fifo 表示先进先出
+        :param idleResourceSharingMode: (Optional) 闲时资源共享模式，strict 表示严格模式，elastic 表示弹性模式
+        :param dynamicDeserved: (Optional) 是否开启动态 Deserved，仅公共池下的资源队列使用；开启后队列应得额度随队列内普通任务的资源申请量动态调整，不低于配置的应得额度，且不超过队列最大额度
         :param taskPriority: (Optional) 是否开启任务优先级
         :param taskPreempt: (Optional) 是否开启任务抢占
         :param createTime: (Optional) 创建时间，秒
-        :param desc: (Optional) 资源队列名称
-        :param queueType: (Optional) 废弃，参考nodePoolInfo.poolType，队列类型，common：普通队列；security：安全队列
+        :param desc: (Optional) 资源队列描述
+        :param queueType: (Optional) 队列类型，common：普通队列；security：安全队列；public：公共池队列。管理账号在 common 入口可查看自己的公共池队列，未传时不按类型筛选。
         :param billingMode: (Optional) 计费模式，创建时确定不可修改
 - 1 按量计费（不承诺配额，min 默认 0）
 - 2 按配置计费（强制 min=max）
@@ -55,6 +72,19 @@ class Queue(object):
         :param resourceGroupName: (Optional) 资源组名称
         """
 
+        self.specType = specType
+        self.az = az
+        self.hpcCluster = hpcCluster
+        self.hpcClusterName = hpcClusterName
+        self.parentQueueId = parentQueueId
+        self.rootQueueId = rootQueueId
+        self.level = level
+        self.isRoot = isRoot
+        self.isLeaf = isLeaf
+        self.hasChildren = hasChildren
+        self.hasWorkspaceBinding = hasWorkspaceBinding
+        self.hasActiveTasks = hasActiveTasks
+        self.children = children
         self.accessRelation = accessRelation
         self.id = id
         self.name = name
@@ -62,11 +92,15 @@ class Queue(object):
         self.nodePoolInfo = nodePoolInfo
         self.namespace = namespace
         self.gpuQuotas = gpuQuotas
+        self.disableNormal = disableNormal
         self.cpuQuota = cpuQuota
         self.status = status
         self.msg = msg
         self.enable = enable
         self.priority = priority
+        self.dequeueStrategy = dequeueStrategy
+        self.idleResourceSharingMode = idleResourceSharingMode
+        self.dynamicDeserved = dynamicDeserved
         self.taskPriority = taskPriority
         self.taskPreempt = taskPreempt
         self.createTime = createTime

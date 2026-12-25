@@ -19,7 +19,7 @@
 
 class InferenceData(object):
 
-    def __init__(self, inferenceId=None, trafficPercent=None, status=None, deployType=None, serviceType=None, smartRouterConfig=None, queueId=None, qps=None, service=None, metadata=None, models=None, codes=None, resource=None, runtime=None, roleSet=None, runningPods=None, totalPods=None, failedPods=None, resourceState=None, userTags=None, resourceGroupInfo=None):
+    def __init__(self, inferenceId=None, trafficPercent=None, status=None, deployType=None, serviceType=None, smartRouterConfig=None, queueId=None, qps=None, service=None, metadata=None, models=None, codes=None, resource=None, runtime=None, roleSet=None, runningPods=None, totalPods=None, failedPods=None, resourceState=None, userTags=None, resourceGroupInfo=None, scaleSms=None):
         """
         :param inferenceId: (Optional) 推理服务版本ID
         :param trafficPercent: (Optional) 流量占比
@@ -42,6 +42,9 @@ class InferenceData(object):
         :param resourceState: (Optional) 资源在集群中的空闲状态，值为空表示是空闲的，in-use表示资源已被占用。
         :param userTags: (Optional) 用户标签
         :param resourceGroupInfo: (Optional) 资源组信息
+        :param scaleSms: (Optional) 该推理当前的手动扩缩容短信开关。两个字段都会返回；
+false 表示该方向成功后发送，true 表示不发送。未配置过时都是 false
+
         """
 
         self.inferenceId = inferenceId
@@ -65,3 +68,4 @@ class InferenceData(object):
         self.resourceState = resourceState
         self.userTags = userTags
         self.resourceGroupInfo = resourceGroupInfo
+        self.scaleSms = scaleSms

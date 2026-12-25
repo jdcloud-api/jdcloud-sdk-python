@@ -19,7 +19,7 @@
 
 class ExternalNode(object):
 
-    def __init__(self, accessRelation=None, id=None, nodeType=None, chargeType=None, name=None, enable=None, clusterId=None, config=None, zones=None, hpcCluster=None, hpcClusterName=None, subnet=None, subnetName=None, vpcName=None, ipv4=None, ipv6=None, securityGroup=None, os=None, osTag=None, systemDisk=None, dataDisk=None, rootPwd=None, status=None, msg=None, createTime=None, nodeLabels=None, deviceBrand=None, pin=None, unhealthReasons=None, realTimeResourceStatistics=None):
+    def __init__(self, accessRelation=None, id=None, nodeType=None, chargeType=None, name=None, enable=None, clusterId=None, config=None, zones=None, hpcCluster=None, hpcClusterName=None, subnet=None, subnetName=None, vpcName=None, ipv4=None, ipv6=None, securityGroup=None, os=None, osTag=None, systemDisk=None, dataDisk=None, rootPwd=None, status=None, msg=None, createTime=None, nodeLabels=None, deviceBrand=None, pin=None, unhealthReasons=None, realTimeResourceStatistics=None, hasSystemComponent=None):
         """
         :param accessRelation: (Optional) 仅用于响应，创建和更新请求不应传入。owned表示拥有，managed表示管理，shared表示被授权共享；不代表写操作权限。共享响应仅返回基础信息，私有字段不返回。
         :param id: (Optional) 节点ID
@@ -51,6 +51,7 @@ class ExternalNode(object):
         :param pin: (Optional) 所属租户
         :param unhealthReasons: (Optional) 
         :param realTimeResourceStatistics: (Optional) 
+        :param hasSystemComponent: (Optional) 节点上是否存在系统组件
         """
 
         self.accessRelation = accessRelation
@@ -83,3 +84,4 @@ class ExternalNode(object):
         self.pin = pin
         self.unhealthReasons = unhealthReasons
         self.realTimeResourceStatistics = realTimeResourceStatistics
+        self.hasSystemComponent = hasSystemComponent

@@ -22,9 +22,14 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 class CreateInferenceScaleRequest(JDCloudRequest):
     """
     为指定的推理服务创建自动扩缩容规则，包括基于指标的自动扩缩容（basic 扁平阈值 / advanced 双阈值）
-和基于时间的定时扩缩容。scaleType=auto 时，mode 缺省为 basic；advanced 需配置 metrics、
+和基于时间的定时扩缩容。scaleType=auto 时必须传入 autoScale，cron 或 none 时可省略该对象。
+省略 autoScale.mode 时由推理服务按 basic 处理。advanced 需配置 metrics、
 scaleUpFactor / scaleDownFactor（百分比整数，如 150/40），并可指定 scaleUpOperator /
-scaleDownOperator（缺省分别为 OR / AND）
+scaleDownOperator（缺省分别为 OR / AND）。支持 QPS 指标（basic `qpsThreshold` /
+advanced `metrics.qps`），仅适用于开启 queue-proxy 的普通 Deployment / LeaderWorkerSet。
+可通过 inferenceScaleSpec.resourceReservation 配置缩容时的潮汐资源预留，仅支持普通 Deployment 和 LWS，PD 不支持。
+开启预留必须同时提交有效的指标或定时策略，不能仅提交预留对象或在 scaleType=none 时显式开启。
+省略整个预留对象时保留已有配置，历史未配置时默认关闭；传入对象但省略 expirationHours 时默认24小时，取值为1～720的整数。
 
     """
 

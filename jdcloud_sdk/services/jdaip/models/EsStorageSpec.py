@@ -19,7 +19,7 @@
 
 class EsStorageSpec(object):
 
-    def __init__(self, storageType, storageId, storagePath, mountPath, mountTargetId=None, host=None, readonly=None):
+    def __init__(self, storageType, storageId, storagePath, mountPath, mountTargetId=None, filesetId=None, host=None, readonly=None):
         """
         :param storageType:  存储类型，支持三种类型`cfs`、`oss`、`jpfs`。
         :param storageId:  存储ID。`cfs`和`jpfs`类型存储需要传对应类型的资源ID。
@@ -35,6 +35,9 @@ class EsStorageSpec(object):
 
         :param mountTargetId: (Optional) 挂载点ID。仅当存储类型为`jpfs`时生效，用于指定JPFS的挂载点ID。
 
+        :param filesetId: (Optional) JPFS文件集(fileset)ID，可选。仅当存储类型为`jpfs`时生效；
+其他存储类型传入会被忽略。
+
         :param host: (Optional) 挂载点IP。仅当存储类型为`cfs`时生效，用于指定CFS的挂载点IP地址。
 
         :param readonly: (Optional) 是否以只读模式挂载存储。只读模式下，用户无法在挂载的存储中进行写操作。仅当存储类型为oss时有效。
@@ -46,5 +49,6 @@ class EsStorageSpec(object):
         self.storagePath = storagePath
         self.mountPath = mountPath
         self.mountTargetId = mountTargetId
+        self.filesetId = filesetId
         self.host = host
         self.readonly = readonly

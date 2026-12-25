@@ -19,7 +19,7 @@
 
 class NotebookSpec(object):
 
-    def __init__(self, name, appType, imageSource, imageName, imageUrl, workloadSpec, storages, description=None, imageId=None, lbSpec=None, internetEgress=None, datasets=None, techDatasets=None, models=None, permission=None, nodeAffinities=None, rdma=None, codes=None, envs=None, sshSpec=None, userTags=None, resourceGroupId=None):
+    def __init__(self, name, appType, imageSource, imageName, imageUrl, workloadSpec, storages, description=None, imageId=None, lbSpec=None, internetEgress=None, datasets=None, techDatasets=None, models=None, permission=None, nodeAffinities=None, rdma=None, codes=None, envs=None, sshSpec=None, userTags=None, resourceGroupId=None, userNotifyConfig=None, product=None):
         """
         :param name:  Notebook实例名称。
 
@@ -176,6 +176,14 @@ class NotebookSpec(object):
 - 将资源归属到指定的资源组
 - 便于按资源组进行权限管理和成本核算
 
+        :param userNotifyConfig: (Optional) 用户通知投递配置列表（event → channels 映射）
+        :param product: (Optional) Notebook实例关联的产品，可选。
+
+**约束：**
+- 传入时仅 productId 必填，productName、bgbu 为可选项且以产品门户返回值为准
+- 仅内部账号支持绑定产品
+- 产品名称和所属BG/BU以产品门户返回的规范值为准
+
         """
 
         self.name = name
@@ -200,3 +208,5 @@ class NotebookSpec(object):
         self.sshSpec = sshSpec
         self.userTags = userTags
         self.resourceGroupId = resourceGroupId
+        self.userNotifyConfig = userNotifyConfig
+        self.product = product

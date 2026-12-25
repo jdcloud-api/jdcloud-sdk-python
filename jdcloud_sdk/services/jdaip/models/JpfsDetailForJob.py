@@ -19,7 +19,7 @@
 
 class JpfsDetailForJob(object):
 
-    def __init__(self, id=None, mountTargetId=None, sourcePath=None, mountPath=None):
+    def __init__(self, id=None, mountTargetId=None, sourcePath=None, filesetId=None, mountPath=None):
         """
         :param id: (Optional) jpfs ID。示例：fs-11******us。
         :param mountTargetId: (Optional) JPFS 挂载点 ID，指定要使用的挂载点。
@@ -32,7 +32,8 @@ class JpfsDetailForJob(object):
 
 **示例：** `mt-xxxxxxxx`
 
-        :param sourcePath: (Optional) jpfs 源路径。示例：/data/d1。
+        :param sourcePath: (Optional) jpfs 卷内源路径。示例：/data/d1。filesetId 非空时仍保留该路径，作为文件集卷内的子路径。
+        :param filesetId: (Optional) JPFS 文件集 ID。指定对应卷的文件集，sourcePath 继续作为卷内子路径。
         :param mountPath: (Optional) 挂载点配置。示例：/mnt/ws/jpfs-1。
 建议挂载到/mnt/开头的路径下，不支持挂载到系统目录。
 不支持的系统目录如下：`/`, `/bin`, `/boot`, `/dev`, `/etc`, `/home`, `/lib`, `/lib32`, `/lib64`, `/libx32`, `/opt`, `/proc`, `/root`, `/run`, `/sbin`, `/sys`, `/tmp`, `/usr`, `/var`。
@@ -42,4 +43,5 @@ class JpfsDetailForJob(object):
         self.id = id
         self.mountTargetId = mountTargetId
         self.sourcePath = sourcePath
+        self.filesetId = filesetId
         self.mountPath = mountPath

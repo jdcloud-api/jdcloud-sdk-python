@@ -19,22 +19,26 @@
 
 class InferenceDedicatedGatewaySpec(object):
 
-    def __init__(self, replicas=None, cpu=None, memory=None, internal=None, vpc=None, subnet=None, elasticIp=None, azs=None, retain=None, reclaimPolicy=None, enableLimit=None, qps=None):
+    def __init__(self, purchaseId=None, privateLink=None, replicas=None, cpu=None, memory=None, internal=None, vpc=None, subnet=None, elasticIp=None, azs=None, retain=None, reclaimPolicy=None, enableLimit=None, qps=None):
         """
-        :param replicas: (Optional) 专属网关实例数, 大于等于1，默认为2， 为安全起见，建议最少为2
-        :param cpu: (Optional) 专属网关单个实例所需 CPU，单位 mCPU；须与 memory 按 1000/2048、2000/4096、4000/8192 配对
-        :param memory: (Optional) 专属网关单个实例所需内存，单位 MiB；须与 cpu 按 1000/2048、2000/4096、4000/8192 配对
-        :param internal: (Optional) 是否仅内网可用；当前实际内外网类型以 elasticIp.bindType 为准
-        :param vpc: (Optional) 专属网关所属vpc
-        :param subnet: (Optional) 子网信息
-        :param elasticIp: (Optional) 公网信息
-        :param azs: (Optional) 可用区集合（逗号分隔）
-        :param retain: (Optional) 自建LB保留策略，默认 `false`；为 `true` 时在删除网关时仅删除LB下配置，保留LB及公网IP（仅对自建LB生效）
-        :param reclaimPolicy: (Optional) EIP 回收策略，`delete|retain`，默认 `delete`；当未指定 `elasticIpId` 且创建公网 EIP 时生效
-        :param enableLimit: (Optional) 是否开启专属网关限流
-        :param qps: (Optional) 限流qps值
+        :param purchaseId: (Optional) 组合购买任务 ID；与推理服务一起购买专属网关时必传，值取自 createInference 返回结果；单独为已有服务创建网关时不传
+        :param privateLink: (Optional) EALB 专属网关的用户侧 PrivateLink 网络配置；创建 EALB 专属网关时必传，创建 NLB 专属网关时不传
+        :param replicas: (Optional) NLB 专属网关实例数，大于等于 1，默认为 2；创建 EALB 专属网关时不传
+        :param cpu: (Optional) NLB 专属网关单个实例所需 CPU，单位 mCPU；须与 memory 按 1000/2048、2000/4096、4000/8192 配对；创建 EALB 专属网关时不传
+        :param memory: (Optional) NLB 专属网关单个实例所需内存，单位 MiB；须与 cpu 按 1000/2048、2000/4096、4000/8192 配对；创建 EALB 专属网关时不传
+        :param internal: (Optional) NLB 是否仅内网可用；实际内外网类型以 elasticIp.bindType 为准；创建 EALB 专属网关时不传
+        :param vpc: (Optional) NLB 专属网关所属 VPC；创建 EALB 专属网关时不传
+        :param subnet: (Optional) NLB 专属网关的子网信息；创建 EALB 专属网关时不传
+        :param elasticIp: (Optional) NLB 专属网关的公网信息；创建 EALB 专属网关时不传
+        :param azs: (Optional) NLB 专属网关的可用区集合；创建 EALB 专属网关时不传
+        :param retain: (Optional) NLB 保留策略，默认 `false`；为 `true` 时在删除网关时仅删除 NLB 下配置，保留 NLB 及公网 IP；创建 EALB 专属网关时不传
+        :param reclaimPolicy: (Optional) NLB 的 EIP 回收策略，`delete|retain`，默认 `delete`；当未指定 EIP 且创建公网 EIP 时生效；创建 EALB 专属网关时不传
+        :param enableLimit: (Optional) NLB 专属网关是否开启限流；创建 EALB 专属网关时不传
+        :param qps: (Optional) NLB 专属网关限流 QPS；创建 EALB 专属网关时不传
         """
 
+        self.purchaseId = purchaseId
+        self.privateLink = privateLink
         self.replicas = replicas
         self.cpu = cpu
         self.memory = memory

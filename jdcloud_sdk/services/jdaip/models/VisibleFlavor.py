@@ -19,13 +19,14 @@
 
 class VisibleFlavor(object):
 
-    def __init__(self, flavorId=None, cpu=None, memoryMb=None, gpu=None, gpuMemoryGb=None, gpuDeviceName=None, supportRdma=None, allowInternet=None, inStock=None):
+    def __init__(self, flavorId=None, cpu=None, memoryMb=None, gpu=None, gpuMemoryGb=None, storageGb=None, gpuDeviceName=None, supportRdma=None, allowInternet=None, inStock=None):
         """
         :param flavorId: (Optional) 规格ID。
         :param cpu: (Optional) CPU核数。
         :param memoryMb: (Optional) 内存大小，单位MB。
         :param gpu: (Optional) GPU卡数。
         :param gpuMemoryGb: (Optional) 单卡显存大小，单位GB。
+        :param storageGb: (Optional) 存储大小GB。
         :param gpuDeviceName: (Optional) GPU设备名。
         :param supportRdma: (Optional) 是否支持RDMA。
         :param allowInternet: (Optional) 是否允许公网访问。
@@ -37,6 +38,7 @@ class VisibleFlavor(object):
         self.memoryMb = memoryMb
         self.gpu = gpu
         self.gpuMemoryGb = gpuMemoryGb
+        self.storageGb = storageGb
         self.gpuDeviceName = gpuDeviceName
         self.supportRdma = supportRdma
         self.allowInternet = allowInternet

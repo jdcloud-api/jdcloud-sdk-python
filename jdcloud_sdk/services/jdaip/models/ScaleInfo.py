@@ -19,11 +19,16 @@
 
 class ScaleInfo(object):
 
-    def __init__(self, replicas=None, roleSet=None):
+    def __init__(self, replicas=None, roleSet=None, preferredPodNames=None):
         """
         :param replicas: (Optional) 推理服务实例数
         :param roleSet: (Optional) 多角色扩缩容配置
+        :param preferredPodNames: (Optional) 手动缩容时尽力优先删除的 Pod 名称；仅普通 Deployment 支持，
+数量不得超过减少的副本数；如有未同时满足 Running 和 Ready 的 Pod
+则全部跳过标记并继续缩容
+
         """
 
         self.replicas = replicas
         self.roleSet = roleSet
+        self.preferredPodNames = preferredPodNames

@@ -29,9 +29,9 @@ class ModelExportListItem(object):
 
         :param secureName: (Optional) 安全存储名称，表示模型的来源安全存储名称。
         :param targetStorage: (Optional) 导出目标存储信息，模型导出的目标存储配置。
-        :param exportDir: (Optional) 导出目录，安全存储output下的子目录。
+        :param exportDir: (Optional) 本次导出的源目录，位于安全存储 `/output` 下。
 
-**示例：** `/output/my-model/`
+**示例：** `/output/checkpoint-1000/`
 
         :param modelFormat: (Optional) 模型格式。
 

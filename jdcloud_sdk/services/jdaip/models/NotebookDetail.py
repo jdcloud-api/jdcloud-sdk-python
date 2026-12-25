@@ -19,7 +19,7 @@
 
 class NotebookDetail(object):
 
-    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, description=None, appType=None, taskId=None, state=None, resourceState=None, workspaceId=None, token=None, uri=None, vscodeUri=None, customServiceUrls=None, reason=None, runningTime=None, imageId=None, imageSource=None, imageName=None, imageUrl=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, workload=None, lb=None, internetEgress=None, charge=None, storages=None, datasets=None, techDatasets=None, models=None, codes=None, envs=None, logCollectConfig=None, ownerUser=None, ownerUserPin=None, permission=None, shutdownPolicy=None, resourceGroupId=None, resourceGroupName=None, userTags=None, taskPriority=None, nodeAffinities=None, sshSpec=None):
+    def __init__(self, pin=None, createUser=None, createUserPin=None, notebookId=None, name=None, description=None, appType=None, taskId=None, state=None, resourceState=None, workspaceId=None, token=None, uri=None, vscodeUri=None, customServiceUrls=None, reason=None, runningTime=None, imageId=None, imageSource=None, imageName=None, imageUrl=None, updateUser=None, updateUserPin=None, createTime=None, updateTime=None, workload=None, lb=None, internetEgress=None, charge=None, storages=None, datasets=None, techDatasets=None, models=None, codes=None, envs=None, logCollectConfig=None, ownerUser=None, ownerUserPin=None, permission=None, shutdownPolicy=None, resourceGroupId=None, resourceGroupName=None, userTags=None, taskPriority=None, nodeAffinities=None, sshSpec=None, userNotifyConfig=None, product=None):
         """
         :param pin: (Optional) 主账号，资源所属的主账号标识。
         :param createUser: (Optional) 创建人用户名，创建Notebook的用户名称。
@@ -204,6 +204,8 @@ class NotebookDetail(object):
 - SSH公钥列表
 - SSH连接地址
 
+        :param userNotifyConfig: (Optional) 用户通知投递配置列表（event → channels 映射）
+        :param product: (Optional) Notebook实例关联的产品，未绑定时为空。
         """
 
         self.pin = pin
@@ -252,3 +254,5 @@ class NotebookDetail(object):
         self.taskPriority = taskPriority
         self.nodeAffinities = nodeAffinities
         self.sshSpec = sshSpec
+        self.userNotifyConfig = userNotifyConfig
+        self.product = product

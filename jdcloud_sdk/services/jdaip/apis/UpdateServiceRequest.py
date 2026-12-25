@@ -21,7 +21,7 @@ from jdcloud_sdk.core.jdcloudrequest import JDCloudRequest
 
 class UpdateServiceRequest(JDCloudRequest):
     """
-    更新推理服务
+    更新推理服务权限、所有者或服务描述
     """
 
     def __init__(self, parameters, header=None, version="v1"):

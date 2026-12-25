@@ -19,7 +19,7 @@
 
 class InstanceLayer(object):
 
-    def __init__(self, layerType=None, instanceId=None, instanceName=None, hostName=None, privateIpAddress=None, vpcId=None, instanceType=None):
+    def __init__(self, layerType=None, instanceId=None, instanceName=None, hostName=None, privateIpAddress=None, vpcId=None, instanceType=None, cidrMask=None):
         """
         :param layerType: (Optional) 类型
         :param instanceId: (Optional) 实例Id
@@ -28,6 +28,7 @@ class InstanceLayer(object):
         :param privateIpAddress: (Optional) 主网卡的主内网IP地址
         :param vpcId: (Optional) 主网卡所属VPC的ID
         :param instanceType: (Optional) 实例规格
+        :param cidrMask: (Optional) cidr mask
         """
 
         self.layerType = layerType
@@ -37,3 +38,4 @@ class InstanceLayer(object):
         self.privateIpAddress = privateIpAddress
         self.vpcId = vpcId
         self.instanceType = instanceType
+        self.cidrMask = cidrMask

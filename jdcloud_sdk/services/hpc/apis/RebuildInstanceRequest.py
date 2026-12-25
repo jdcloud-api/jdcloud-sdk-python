@@ -54,6 +54,7 @@ class RebuildInstanceParameters(object):
         self.userdata = None
         self.clearDataDisks = None
         self.secondaryIpMaskLen = None
+        self.secondaryIpMaskCount = None
 
     def setPassword(self, password):
         """
@@ -121,7 +122,13 @@ class RebuildInstanceParameters(object):
 
     def setSecondaryIpMaskLen(self, secondaryIpMaskLen):
         """
-        :param secondaryIpMaskLen: (Optional) 指定分配的网段掩码长度, 支持24-28位掩码长度，不能与secondaryIpCount同时指定，不支持抢占重分配。该参数依赖子网的预分配网段。
+        :param secondaryIpMaskLen: (Optional) 指定分配的网段掩码长度, 支持24-28位掩码长度，不支持抢占重分配。该参数依赖子网的预分配网段。
         """
         self.secondaryIpMaskLen = secondaryIpMaskLen
+
+    def setSecondaryIpMaskCount(self, secondaryIpMaskCount):
+        """
+        :param secondaryIpMaskCount: (Optional) 指定掩码创建的个数，必须与secondaryIpMaskLen同时存在，取值范围[1,10]。当secondaryIpMaskLen存在时，默认值为1。
+        """
+        self.secondaryIpMaskCount = secondaryIpMaskCount
 

@@ -19,7 +19,7 @@
 
 class InstanceType(object):
 
-    def __init__(self, family=None, instanceType=None, cpu=None, architecture=None, memoryMB=None, nicLimit=None, description=None, forbiddenElasticIp=None, state=None, rdma=None, generation=None, localDisks=None):
+    def __init__(self, family=None, instanceType=None, cpu=None, architecture=None, memoryMB=None, nicLimit=None, description=None, forbiddenElasticIp=None, state=None, rdma=None, rdmaInfos=None, generation=None, localDisks=None):
         """
         :param family: (Optional) 实例规格族。
         :param instanceType: (Optional) 实例规格。
@@ -31,6 +31,7 @@ class InstanceType(object):
         :param forbiddenElasticIp: (Optional) 是否禁用弹性公网IP。
         :param state: (Optional) 实例规格售卖状态，已售罄的实例规格无法使用。
         :param rdma: (Optional) RDMA配置，针对HPC类型的实例规格有效。
+        :param rdmaInfos: (Optional) RDMA相关详细信息。
         :param generation: (Optional) 实例规格代数。
         :param localDisks: (Optional) 本地数据盘配置（缓存盘），针对GPU类型、或本地存储型的实例规格有效。
         """
@@ -45,5 +46,6 @@ class InstanceType(object):
         self.forbiddenElasticIp = forbiddenElasticIp
         self.state = state
         self.rdma = rdma
+        self.rdmaInfos = rdmaInfos
         self.generation = generation
         self.localDisks = localDisks
